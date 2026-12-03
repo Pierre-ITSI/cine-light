@@ -29,7 +29,7 @@ téléphone.
 | `calls`    | appels, SMS, notifications enregistrés : noms, textes, style, son (intégré ou importé, volume, vibreur), photo / icône, bande son | `82-call-list.js` |
 | `callers`  | appelants enregistrés, photos                                                                | `79-callers.js`                         |
 | `rings`    | sons importés (bibliothèque commune) et choix par type (son, volume, vibreur)                 | `81-ringtones.js`                       |
-| `memories` | mémoires couleur (avec stroboscope) et mémoires d'effet                                      | `62-memories.js`                        |
+| `memories` | mémoires couleur (avec stroboscope) et mémoires d'effet ; emplacements DMX : effets enregistrés et n° DMX des médias (n°, nom, type) | `62-memories.js`, `63-dmx-slots.js` |
 | `media`    | pool média (images, vidéos) — **facultatif** à l'export (`includeMedia`), peut être lourd    | `70-media-remote.js` (en mémoire)       |
 | `work`     | état de travail : « Séquence en cours » et « Fil en cours » de la discussion, photo du contact | `91-sequence.js`, `83-discussion.js`   |
 
@@ -74,6 +74,9 @@ Choix :
 | `setremote-project-v1`           | 72-project.js              | projet ouvert `{ v, active }`                   | jamais   |
 | `setremote-fx-memories`          | 62-memories.js             | mémoires d'effet                                | `memories` |
 | `setremote-color-memories`       | 62-memories.js             | mémoires couleur                                | `memories` |
+| `setremote-fx-slots-v1`          | 63-dmx-slots.js            | effets enregistrés pour le DMX (n° 1 à 255)     | `memories` (`slots`) |
+| `setremote-dmx-media-v1`         | 63-dmx-slots.js            | n° DMX des médias (n°, nom, type)               | `memories` (`dmxMedia`) |
+| `setremote-dmx-slots-v1`         | 36-dmx-screen.js           | côté écran : copie des effets enregistrés (`dmx:slots`) | jamais |
 | `setremote-callers-v1`           | 79-callers.js              | appelants enregistrés                           | `callers` |
 | `setremote-ring-v1`              | 81-ringtones.js            | choix de son par type                           | `rings`  |
 | `setremote-call-list-v1`         | 82-call-list.js            | appels, SMS, notifications enregistrés          | `calls`  |
@@ -125,8 +128,10 @@ data/chat.json          { list: [discussion + photo: réf | null] }
 data/calls.json         { call: [...], sms: [...], notif: [...] }  (+ photo, audio : réf | null)
 data/callers.json       { list: [{ id, name, label, photo }] }
 data/rings.json         { lib: [{ id, name, mime, size, dur, at, file: réf }], settings: { call, sms, notif, discussion } }
-data/memories.json      { color: [...], fx: [...] }
-data/media.json         { list: [{ id, kind: "img"|"vid", name, file: réf }] }
+data/memories.json      { color: [...], fx: [...],
+                          slots: [{ n, name, effect, params, speed: "fixed"|"channel" }],
+                          dmxMedia: [{ n, name, kind: "img"|"vid" }] }
+data/media.json         { list: [{ id, kind: "img"|"vid", name, dmx: n | null, file: réf }] }
 data/work.json          { seq, chat, avatar: réf | null, images }
 files/<sha256>.<ext>    photos, sons, images, médias, dédupliqués par empreinte SHA-256
 ```
@@ -331,3 +336,20 @@ Choix :
   « + Nouvelle séquence » / « + Nouvelle discussion » y sont verrouillés comme
   les autres modifications.
 - « Exporter… » d'un projet rangé : son instantané tel quel (sans médias).
+
+## 12. Emplacements DMX dans un projet
+
+`memories.json` porte toujours les emplacements DMX (docs/DMX.md § 2 « Étendu 18 ») :
+`slots` (effets enregistrés, copies figées) et `dmxMedia` (n° DMX → nom et type
+de média, sans fichier), même quand les médias ne sont pas exportés. Chaque
+entrée de `media.json` porte son n° (`dmx`, ou `null` : sans n°).
+
+- **Import** : le n° est celui que la console appelle, il n'est jamais
+  renuméroté. « Ajouter » : un n° déjà pris sur la télécommande est gardé,
+  l'importé est compté ignoré. « Remplacer » : les emplacements et la table
+  sont ceux du fichier ; un média du pool garde son n° s'il ne contredit pas
+  la table, un média sans n° reprend celui de son nom.
+- **Migration** : un fichier d'avant les n° DMX (entrées de `media.json` sans
+  le champ `dmx`) donne à chaque média sa position dans la liste (1, 2, 3…),
+  soit le n° que la console appelait jusque-là ; sans `slots` ni `dmxMedia`,
+  aucun emplacement.

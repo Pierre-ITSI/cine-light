@@ -268,6 +268,7 @@ function selectEffect(name, acked) {
   }
   updateStatusRings();
   scheduleEffectSend();
+  renderFxSlotsPanel(); // « Enregistrer pour le DMX » : effet réglé
 }
 
 function onEffectParamChange() {
@@ -550,5 +551,6 @@ function stopAllEffects() {
   sendMsg({ type:'effect', name:null, active:false });
   refreshPreviewFx(); // aperçu : retour à la couleur de base
   updateStatusRings();
+  renderFxSlotsPanel(); // « Enregistrer pour le DMX » : plus d'effet réglé
 }
 

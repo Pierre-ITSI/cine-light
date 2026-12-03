@@ -339,6 +339,13 @@ export const REAL_MESSAGES = [
       look: { color: '#ff0000', strobe: { freq: 30, dur: 17 }, effect: { name: 'pulse', speed: 128.235, intensity: 100 }, media: { index: 25, playback: 'loop' }, blackout: true },
     },
   },
+  { direction: 'r2s', where: 'passerelle DMX : Étendu 18, effet enregistré et média n° 40 (position 37)', msg: { type: 'dmx:look', target: { screens: [SCREEN_A] }, seq: 9, live: true, look: { color: '#000000', effect: { slot: 17, intensity: 80, speed: 2.5 }, media: { index: 37, playback: 'play' } } } },
+  // ── emplacements DMX (63-dmx-slots.js, packages/dmx slotMessages) → tous les écrans ──
+  {
+    direction: 'r2s', where: 'dmx:slots : page 0 (n° 1 à 32)',
+    msg: { type: 'dmx:slots', page: 0, effects: [{ n: 1, effect: 'fire', params: { speed: 3, intensity: 100, color1: '#ff7314', color2: '#3c0a00' }, speed: 'fixed' }, { n: 16, effect: 'police', params: { speed: 2, intensity: 90 }, speed: 'channel' }] },
+  },
+  { direction: 'r2s', where: 'dmx:slots : page vidée', msg: { type: 'dmx:slots', page: 7, effects: [] } },
   { direction: 'r2s', where: 'passerelle DMX : perte du signal (garde le look)', msg: { type: 'dmx:look', target: { screens: [SCREEN_A] }, seq: 0, live: false, look: { color: '#000000', media: { index: 1, playback: 'rewind' } } } },
 
   // ── écran → télécommande ──
@@ -588,7 +595,14 @@ export const ATTACKS = [
   { why: 'screen:identify avec champ', msg: { type: 'screen:identify', target: { screens: [SCREEN_A] }, ms: 1e9 } },
   { why: 'dmx:look strobe > 30 Hz', msg: { type: 'dmx:look', seq: 1, live: true, look: { color: '#ffffff', strobe: { freq: 31, dur: 20 } } } },
   { why: 'dmx:look champ inconnu dans le look', msg: { type: 'dmx:look', seq: 1, live: true, look: { color: '#ffffff', eval: 1 } } },
-  { why: 'dmx:look média hors des 25 emplacements', msg: { type: 'dmx:look', seq: 1, live: true, look: { color: '#ffffff', media: { index: 26, playback: 'play' } } } },
+  { why: 'dmx:look média hors du pool', msg: { type: 'dmx:look', seq: 1, live: true, look: { color: '#ffffff', media: { index: 501, playback: 'play' } } } },
+  { why: 'dmx:look effet enregistré n° 256', msg: { type: 'dmx:look', seq: 1, live: true, look: { color: '#ffffff', effect: { slot: 256, intensity: 50 } } } },
+  { why: 'dmx:look effet à la fois intégré et enregistré', msg: { type: 'dmx:look', seq: 1, live: true, look: { color: '#ffffff', effect: { name: 'fire', slot: 3, speed: 1, intensity: 50 } } } },
+  { why: 'dmx:slots n° hors de sa page', msg: { type: 'dmx:slots', page: 0, effects: [{ n: 33, effect: 'fire', params: {}, speed: 'fixed' }] } },
+  { why: 'dmx:slots n° en double', msg: { type: 'dmx:slots', page: 0, effects: [{ n: 2, effect: 'fire', params: {}, speed: 'fixed' }, { n: 2, effect: 'pulse', params: {}, speed: 'fixed' }] } },
+  { why: 'dmx:slots effet inconnu', msg: { type: 'dmx:slots', page: 0, effects: [{ n: 2, effect: 'eval', params: {}, speed: 'fixed' }] } },
+  { why: 'dmx:slots mode de vitesse inconnu', msg: { type: 'dmx:slots', page: 0, effects: [{ n: 2, effect: 'fire', params: {}, speed: 'auto' }] } },
+  { why: 'dmx:slots page 8', msg: { type: 'dmx:slots', page: 8, effects: [] } },
   { why: 'dmx:look sans live', msg: { type: 'dmx:look', seq: 1, look: { color: '#ffffff' } } },
   { why: 'dmx:look seq > 16 bits', msg: { type: 'dmx:look', seq: 65536, live: true, look: { color: '#ffffff' } } },
   { why: 'dmx:look blackout: false (défaut transmis)', msg: { type: 'dmx:look', seq: 1, live: true, look: { color: '#ffffff', blackout: false } } },

@@ -8,9 +8,19 @@
 //     color:    '#rrggbb'                        already dimmed, colour/white mix applied
 //     strobe:   { active, freq (Hz), dur (ms) }   0.5–30 Hz, flash ≥ 15 ms
 //     effect:   { name, speed, intensity } | null intensity (0–100) = Dimmer, the master
-//     media:    { index (1–25), playback } | null null = media hidden
+//     media:    { index (1–500), playback } | null null = media hidden ; index = position
+//                                                in the remote's pool (media:order)
 //     blackout: boolean
 //   }
+// A saved effect (Étendu 18, channel 17) gives effect = { slot, intensity, speed? }:
+// the screen finds the frozen effect in its copy of the slot table ('dmx:slots');
+// speed is only sent when the slot follows the Effect speed channel (11).
+//
+// Slot table (FixtureDecoder.slots, GatewayEngine.setSlots): which numbers are
+// assigned on the remote. A free number is "no change". Without a table
+// (null), media n° n = pool position n (legacy behaviour) and no saved effect exists.
+//   { effects: Map<n, { name, speed: 'fixed' | 'channel' }> | null,
+//     media:   Map<n, index> | null }       n = media DMX number → pool position
 // Effect select and Media select keep their last choice on "no change" values,
 // and Call/SMS are edge-triggered, so decoding is stateful: use FixtureDecoder
 // (one per screen). decode() is the stateless shortcut for a single frame.
@@ -48,6 +58,13 @@ export const EFFECT_NAMES = Object.freeze(EFFECTS.map((e) => e.name));
 
 /** Number of selectable items per slot channel. */
 export const MEDIA_ITEMS = 25;
+/** Direct channels of Étendu 18 (value = number): saved effects and media DMX numbers 1–255. */
+export const SAVED_EFFECT_ITEMS = 255;
+export const MEDIA_NUMBERS = 255;
+/** Highest pool position a look may carry (= LIMITS.poolSize of the protocol schema). */
+export const MEDIA_INDEX_MAX = 500;
+/** Speed of a saved effect: frozen at save time, or driven by the Effect speed channel. */
+export const SLOT_SPEED = Object.freeze(['fixed', 'channel']);
 export const CALL_ITEMS = 20;
 export const SMS_ITEMS = 20;
 
@@ -65,6 +82,17 @@ export function slotOf(v, items) {
   if (v === 0) return 0;
   const n = Math.floor(v / 10);
   return n >= 1 && n <= items ? n : null;
+}
+
+/**
+ * Direct convention of Étendu 18 (channels 17 and 18): 0 → 0; 1 … items → the value itself.
+ * @param {number} v DMX value
+ * @param {number} items number of items (≤ 255)
+ * @returns {number | null}
+ */
+export function directOf(v, items) {
+  if (v === 0) return 0;
+  return v >= 1 && v <= items ? v : null;
 }
 
 /**
@@ -130,6 +158,74 @@ const STROBE = {
   ],
 };
 
+// Étendu 16 : channels 1–16, unchanged since its first version (consoles keep their fixture).
+const EXTENDED16_CHANNELS = [
+  { n: 1, key: 'dimmer', label: 'Dimmer', default: 0, ranges: full('0 → 100 % (octet fort du 16 bits) ; maître des effets aussi') },
+  { n: 2, key: 'dimmerFine', label: 'Dimmer Fine', default: 0, ranges: full('Octet faible du 16 bits') },
+  { n: 3, ...red(255) },
+  { n: 4, ...green(255) },
+  { n: 5, ...blue(255) },
+  { n: 6, ...CCT },
+  { n: 7, ...TINT },
+  { n: 8, ...MIX },
+  { n: 9, ...STROBE },
+  {
+    n: 10, key: 'effect', label: 'Effet', default: 0,
+    ranges: slotRanges(EFFECTS.length, (n) => EFFECTS[n - 1].label + ' (' + EFFECTS[n - 1].name + ')', 'Aucun effet'),
+  },
+  {
+    n: 11, key: 'effectSpeed', label: 'Vitesse effet', default: 128,
+    ranges: full('Plage de vitesse de l\'effet : s = min + v/255 × (max − min)'),
+  },
+  {
+    n: 12, key: 'media', label: 'Média', default: 0,
+    ranges: slotRanges(MEDIA_ITEMS, (n) => 'Média n° ' + n, 'Masquer le média'),
+  },
+  {
+    n: 13, key: 'playback', label: 'Lecture', default: 0,
+    ranges: [
+      { from: 0, to: 63, label: 'Lecture' },
+      { from: 64, to: 127, label: 'Pause' },
+      { from: 128, to: 191, label: 'Lecture en boucle' },
+      { from: 192, to: 255, label: 'Retour au début et pause' },
+    ],
+  },
+  {
+    n: 14, key: 'call', label: 'Appel', default: 0,
+    ranges: slotRanges(CALL_ITEMS, (n) => 'Déclenche l\'appel n° ' + n, 'Raccrocher (fin ou refus de l\'appel en cours)'),
+  },
+  {
+    n: 15, key: 'sms', label: 'SMS', default: 0,
+    ranges: slotRanges(SMS_ITEMS, (n) => 'Déclenche le SMS n° ' + n, 'Fermer la notification'),
+  },
+  {
+    n: 16, key: 'screen', label: 'Écran', default: 0,
+    ranges: [
+      { from: 0, to: 127, label: 'Écran allumé' },
+      { from: 128, to: 255, label: 'Blackout (noir total, média et effet compris)' },
+    ],
+  },
+];
+
+// Étendu 18 = Étendu 16 + two direct channels (value = number, 1–255).
+// 0 = "none": channel 10 (built-in effect) / channel 12 (media slot) decides.
+const EXTENDED18_EXTRA = [
+  {
+    n: 17, key: 'savedEffect', label: 'Effet enregistré', default: 0,
+    ranges: [
+      { from: 0, to: 0, label: 'Aucun : le canal 10 (Effet) décide' },
+      { from: 1, to: SAVED_EFFECT_ITEMS, label: 'Effet enregistré n° 1 à 255 (valeur = n°) ; emplacement libre : pas de changement' },
+    ],
+  },
+  {
+    n: 18, key: 'mediaNumber', label: 'Média n°', default: 0,
+    ranges: [
+      { from: 0, to: 0, label: 'Aucun : le canal 12 (Média) décide' },
+      { from: 1, to: MEDIA_NUMBERS, label: 'Média n° 1 à 255 (valeur = n°) ; n° libre : pas de changement' },
+    ],
+  },
+];
+
 /** @type {Readonly<Record<string, Personality>>} */
 export const PERSONALITIES = Object.freeze({
   simple3: {
@@ -173,53 +269,13 @@ export const PERSONALITIES = Object.freeze({
     id: 'extended16',
     name: 'Étendu 16',
     footprint: 16,
-    channels: [
-      { n: 1, key: 'dimmer', label: 'Dimmer', default: 0, ranges: full('0 → 100 % (octet fort du 16 bits) ; maître des effets aussi') },
-      { n: 2, key: 'dimmerFine', label: 'Dimmer Fine', default: 0, ranges: full('Octet faible du 16 bits') },
-      { n: 3, ...red(255) },
-      { n: 4, ...green(255) },
-      { n: 5, ...blue(255) },
-      { n: 6, ...CCT },
-      { n: 7, ...TINT },
-      { n: 8, ...MIX },
-      { n: 9, ...STROBE },
-      {
-        n: 10, key: 'effect', label: 'Effet', default: 0,
-        ranges: slotRanges(EFFECTS.length, (n) => EFFECTS[n - 1].label + ' (' + EFFECTS[n - 1].name + ')', 'Aucun effet'),
-      },
-      {
-        n: 11, key: 'effectSpeed', label: 'Vitesse effet', default: 128,
-        ranges: full('Plage de vitesse de l\'effet : s = min + v/255 × (max − min)'),
-      },
-      {
-        n: 12, key: 'media', label: 'Média', default: 0,
-        ranges: slotRanges(MEDIA_ITEMS, (n) => 'Média n° ' + n + ' du pool', 'Masquer le média'),
-      },
-      {
-        n: 13, key: 'playback', label: 'Lecture', default: 0,
-        ranges: [
-          { from: 0, to: 63, label: 'Lecture' },
-          { from: 64, to: 127, label: 'Pause' },
-          { from: 128, to: 191, label: 'Lecture en boucle' },
-          { from: 192, to: 255, label: 'Retour au début et pause' },
-        ],
-      },
-      {
-        n: 14, key: 'call', label: 'Appel', default: 0,
-        ranges: slotRanges(CALL_ITEMS, (n) => 'Déclenche l\'appel n° ' + n, 'Raccrocher (fin ou refus de l\'appel en cours)'),
-      },
-      {
-        n: 15, key: 'sms', label: 'SMS', default: 0,
-        ranges: slotRanges(SMS_ITEMS, (n) => 'Déclenche le SMS n° ' + n, 'Fermer la notification'),
-      },
-      {
-        n: 16, key: 'screen', label: 'Écran', default: 0,
-        ranges: [
-          { from: 0, to: 127, label: 'Écran allumé' },
-          { from: 128, to: 255, label: 'Blackout (noir total, média et effet compris)' },
-        ],
-      },
-    ],
+    channels: EXTENDED16_CHANNELS,
+  },
+  extended18: {
+    id: 'extended18',
+    name: 'Étendu 18',
+    footprint: 18,
+    channels: EXTENDED16_CHANNELS.concat(EXTENDED18_EXTRA),
   },
 });
 
@@ -273,6 +329,12 @@ export function effectSpeed(effect, v) {
 const OFF_STROBE = Object.freeze({ active: false, freq: 0, dur: 0 });
 
 /**
+ * @typedef {object} SlotTable
+ * @property {Map<number, {name: string, speed: 'fixed'|'channel'}> | null} effects saved effects (Étendu 18)
+ * @property {Map<number, number> | null} media media DMX number → pool position (1-based)
+ */
+
+/**
  * @typedef {object} Trigger
  * @property {'call'|'sms'} kind
  * @property {number} index  1–20 = start entry n; 0 = hang up (call) / dismiss (sms)
@@ -285,17 +347,24 @@ const OFF_STROBE = Object.freeze({ active: false, freq: 0, dur: 0 });
  * firing, so a reconnecting gateway never replays a call.
  */
 export class FixtureDecoder {
-  /** @param {string} personality */
-  constructor(personality) {
+  /**
+   * @param {string} personality
+   * @param {SlotTable | null} [slots] numbers assigned on the remote (see the header); null = legacy
+   */
+  constructor(personality, slots) {
     const p = getPersonality(personality);
     if (!p) throw new RangeError('Personnalité inconnue : ' + personality);
     this.personality = p;
+    this.slots = slots || null;
     this.reset();
   }
 
   reset() {
     this.effectSlot = 0;
     this.mediaSlot = 0;
+    /** Étendu 18 : saved effect n° (channel 17) and media n° (channel 18), 0 = none */
+    this.savedSlot = 0;
+    this.mediaNumber = 0;
     /** last Call / SMS slot seen (null = not armed yet) */
     this.callSlot = null;
     this.smsSlot = null;
@@ -327,18 +396,38 @@ export class FixtureDecoder {
           strobe: decodeStrobe(ch(8)), effect: null, media: null, blackout: false,
         };
         break;
-      case 'extended16': {
+      case 'extended16':
+      case 'extended18': {
         const dimmer = ((ch(1) << 8) | ch(2)) / 65535;
+        const intensity = Math.round(dimmer * 100);
         const fx = slotOf(ch(10), EFFECTS.length);
         if (fx !== null) this.effectSlot = fx;
+        // Media slot: a free number is "no change" (assigned numbers only, when the table is known)
         const media = slotOf(ch(12), MEDIA_ITEMS);
-        if (media !== null) this.mediaSlot = media;
-        const effect = this.effectSlot ? EFFECTS[this.effectSlot - 1] : null;
+        if (media !== null && (media === 0 || this._mediaFree(media) === false)) this.mediaSlot = media;
+        let saved = null;
+        if (this.personality.id === 'extended18') {
+          const s = directOf(ch(17), SAVED_EFFECT_ITEMS);
+          if (s === 0 || (s !== null && this._savedEffect(s))) this.savedSlot = s;
+          const m = directOf(ch(18), MEDIA_NUMBERS);
+          if (m === 0 || (m !== null && this._mediaFree(m) === false)) this.mediaNumber = m;
+          saved = this.savedSlot ? this._savedEffect(this.savedSlot) : null;
+        }
+        let effect = null;
+        if (saved) {
+          effect = { slot: this.savedSlot, intensity };
+          const def = saved.speed === 'channel' ? EFFECTS.find((e) => e.name === saved.name) : null;
+          if (def) effect.speed = effectSpeed(def, ch(11));
+        } else if (this.effectSlot) {
+          const e = EFFECTS[this.effectSlot - 1];
+          effect = { name: e.name, speed: effectSpeed(e, ch(11)), intensity };
+        }
+        const index = this._mediaIndex(this.mediaNumber || this.mediaSlot);
         look = {
           color: mixed(dimmer, ch(3), ch(4), ch(5), ch(6), ch(7), ch(8)),
           strobe: decodeStrobe(ch(9)),
-          effect: effect ? { name: effect.name, speed: effectSpeed(effect, ch(11)), intensity: Math.round(dimmer * 100) } : null,
-          media: this.mediaSlot ? { index: this.mediaSlot, playback: playbackOf(ch(13)) } : null,
+          effect,
+          media: index ? { index, playback: playbackOf(ch(13)) } : null,
           blackout: ch(16) >= 128,
         };
         const call = this._edge('callSlot', slotOf(ch(14), CALL_ITEMS));
@@ -351,6 +440,28 @@ export class FixtureDecoder {
         throw new RangeError('Personnalité sans décodeur : ' + this.personality.id);
     }
     return { look, triggers };
+  }
+
+  /** Saved effect n (Étendu 18) when assigned, else null. */
+  _savedEffect(n) {
+    const t = this.slots && this.slots.effects;
+    const e = t ? t.get(n) : null;
+    return e && EFFECT_NAMES.includes(e.name) ? e : null;
+  }
+
+  /** Media DMX number n: false = assigned, true = free; without a table every number is assigned. */
+  _mediaFree(n) {
+    const t = this.slots && this.slots.media;
+    return t ? !t.has(n) : false;
+  }
+
+  /** Media DMX number → pool position (1-based), 0 = none. Legacy (no table): n itself. */
+  _mediaIndex(n) {
+    if (!n) return 0;
+    const t = this.slots && this.slots.media;
+    if (!t) return n;
+    const i = t.get(n);
+    return Number.isInteger(i) && i >= 1 && i <= MEDIA_INDEX_MAX ? i : 0;
   }
 
   /** Edge detector: returns the slot to fire, or null. */
@@ -374,7 +485,8 @@ function mixed(dimmer, r, g, b, cctV, tintV, mixV) {
  * "nothing selected"; no Call/SMS triggers). Prefer FixtureDecoder in the gateway.
  * @param {string} personality
  * @param {ArrayLike<number>} slice
+ * @param {SlotTable | null} [slots]
  */
-export function decode(personality, slice) {
-  return new FixtureDecoder(personality).decode(slice).look;
+export function decode(personality, slice, slots) {
+  return new FixtureDecoder(personality, slots).decode(slice).look;
 }

@@ -13,8 +13,13 @@
 //   callers   appelants enregistrés (79-callers.js), photos
 //   rings     sons importés (81-ringtones.js, IndexedDB) et choix par type
 //             (son, volume, vibreur : setremote-ring-v1)
-//   memories  mémoires couleur et mémoires d'effet (62-memories.js)
-//   media     pool média (70-media-remote.js, en mémoire) : FACULTATIF à l'export
+//   memories  mémoires couleur et mémoires d'effet (62-memories.js), et
+//             emplacements DMX (63-dmx-slots.js) : effets enregistrés (slots)
+//             et table des n° DMX des médias (dmxMedia : n°, nom, type, sans
+//             fichier), toujours exportée avec les mémoires
+//   media     pool média (70-media-remote.js, en mémoire) : FACULTATIF à
+//             l'export ; chaque entrée porte son n° DMX (dmx, ou null).
+//             Ancien fichier sans dmx : n° = position dans la liste
 //   work      état de travail : « Séquence en cours » et « Fil en cours » de la
 //             discussion (photo du contact comprise). Toujours exporté ; à
 //             l'import dans le projet courant, seulement s'il est demandé
@@ -644,6 +649,8 @@ const _PRJ_OUT = {
     return {
       color: _prjMems(_prjLsJson(_PRJ_COLOR_KEY), _prjColorMem).slice(0, PRJ_LIMITS.memories),
       fx: _prjMems(_prjLsJson(_PRJ_FX_KEY), _prjFxMem).slice(0, PRJ_LIMITS.memories),
+      slots: fxSlotsSanitize(JSON.parse(JSON.stringify(fxSlots))),
+      dmxMedia: _prjDmxMediaList(),
     };
   },
   async media(F) {
@@ -652,7 +659,7 @@ const _PRJ_OUT = {
       if (!it.file || typeof it.file.arrayBuffer !== 'function') continue;
       const mime = String(it.file.type || '').toLowerCase();
       const t = _PRJ_MIME_RE.media.test(mime) ? mime : (it.kind === 'vid' ? 'video/mp4' : 'image/jpeg');
-      list.push({ id: it.id, kind: it.kind === 'vid' ? 'vid' : 'img', name: _prjLine(it.name, 120) || 'media', file: await F.blob(it.file, t) });
+      list.push({ id: it.id, kind: it.kind === 'vid' ? 'vid' : 'img', name: _prjLine(it.name, 120) || 'media', dmx: Number.isInteger(it.dmx) ? it.dmx : null, file: await F.blob(it.file, t) });
     }
     return { list };
   },
@@ -665,12 +672,18 @@ const _PRJ_OUT = {
     return { seq, chat, avatar: av ? await F.dataUrl(av) : null, images };
   },
 };
+// Table des n° DMX des médias : réservations et médias du pool (n°, nom, type)
+function _prjDmxMediaList() {
+  const t = new Map(dmxMediaTable);
+  for (const it of _mediaPool) if (Number.isInteger(it.dmx)) t.set(it.dmx, { name: _prjLine(it.name, 120) || 'media', kind: it.kind === 'vid' ? 'vid' : 'img' });
+  return [...t.entries()].sort((a, b) => a[0] - b[0]).map(([n, e]) => ({ n, name: e.name, kind: e.kind }));
+}
 function _prjCounts(data) {
   const c = {};
   for (const s of Object.keys(data)) {
     const d = data[s];
     if (s === 'calls') c.calls = CALL_LISTS.reduce((n, k) => n + d[k].length, 0);
-    else if (s === 'memories') c.memories = d.color.length + d.fx.length;
+    else if (s === 'memories') c.memories = d.color.length + d.fx.length + d.slots.length;
     else if (s === 'rings') c.rings = d.lib.length;
     else if (s === 'work') c.work = (d.seq && d.seq.steps.length ? 1 : 0) + (d.chat && d.chat.msgs.length ? 1 : 0);
     else c[s] = d.list.length;
@@ -813,16 +826,27 @@ const _PRJ_IN = {
     }).filter(Boolean);
     return { lib, settings: _prjRingSettings(o && o.settings) };
   },
-  memories(o) { return { color: _prjMems(o && o.color, _prjColorMem), fx: _prjMems(o && o.fx, _prjFxMem) }; },
+  // Ancien fichier sans emplacements DMX : aucun
+  memories(o) {
+    return {
+      color: _prjMems(o && o.color, _prjColorMem), fx: _prjMems(o && o.fx, _prjFxMem),
+      slots: fxSlotsSanitize(_prjArr(o && o.slots, _PRJ_RAW_MAX)),
+      dmxMedia: [...dmxMediaSanitize(_prjArr(o && o.dmxMedia, _PRJ_RAW_MAX)).entries()].map(([n, e]) => ({ n, name: e.name, kind: e.kind })),
+    };
+  },
   media(o, z) {
-    const ids = new Set();
-    return { list: _prjArr(o && o.list, _PRJ_RAW_MAX).map((e) => {
+    const ids = new Set(), nums = new Set();
+    return { list: _prjArr(o && o.list, _PRJ_RAW_MAX).map((e, i) => {
       if (!e || typeof e !== 'object' || typeof e.id !== 'string' || !_SEQ_ID_RE.test(e.id) || ids.has(e.id)) return null;
       const r = _prjRef(z, e.file, 'media');
       if (!r) return null;
       ids.add(e.id);
       const kind = r.t.startsWith('video/') ? 'vid' : 'img';
-      return { id: e.id, kind, name: _prjLine(e.name, 120) || (kind === 'vid' ? 'vidéo' : 'image'), file: r };
+      // n° DMX ; migration (fichier d'avant les n° DMX, sans le champ) : position dans la liste
+      let dmx = Object.prototype.hasOwnProperty.call(e, 'dmx') ? e.dmx : (i < MEDIA_DMX_MAX ? i + 1 : null);
+      if (!Number.isInteger(dmx) || dmx < 1 || dmx > MEDIA_DMX_MAX || nums.has(dmx)) dmx = null;
+      if (dmx) nums.add(dmx);
+      return { id: e.id, kind, name: _prjLine(e.name, 120) || (kind === 'vid' ? 'vidéo' : 'image'), dmx, file: r };
     }).filter(Boolean) };
   },
   work(o, z) {
@@ -838,7 +862,7 @@ function _prjEmpty(s) {
     case 'seq': return { list: [], images: {} };
     case 'calls': return { call: [], sms: [], notif: [] };
     case 'rings': return { lib: [], settings: _prjRingSettings(null) };
-    case 'memories': return { color: [], fx: [] };
+    case 'memories': return { color: [], fx: [], slots: [], dmxMedia: [] };
     case 'work': return { seq: _prjCurSeq({}), chat: _prjThread({ name: '', actor: '', msgs: [] }), avatar: null, images: {} };
     default: return { list: [] };
   }
@@ -971,11 +995,26 @@ const _PRJ_APPLY = {
       }
       _prjLsWrite(key, JSON.stringify(cur));
     }
+    // Emplacements DMX : le n° est celui que la console appelle, jamais renuméroté.
+    // Ajouter : un n° déjà pris ici est gardé (l'importé est compté ignoré).
+    if (mode === 'replace') {
+      r.removed += fxSlots.length;
+      fxSlotsReplaceAll(d.slots); r.added += fxSlots.length;
+      dmxMediaReplaceAll(d.dmxMedia);
+    } else {
+      const have = new Set(fxSlots.map((e) => e.n));
+      const add = d.slots.filter((e) => !have.has(e.n));
+      r.skipped += d.slots.length - add.length; r.added += add.length;
+      fxSlotsReplaceAll(fxSlots.concat(add));
+      const taken = new Set([...dmxMediaTable.keys(), ...mediaDmxUsed()]);
+      dmxMediaReplaceAll(_prjDmxMediaList().concat(d.dmxMedia.filter((e) => !taken.has(e.n))));
+    }
+    mediaDmxRelink();
     return r;
   },
   async media(p, d, mode, maps, R) {
     const r = _prjRes();
-    if (mode === 'replace') { r.removed = _mediaPool.length; for (const it of [..._mediaPool]) removeMedia(it.id); }
+    if (mode === 'replace') { r.removed = _mediaPool.length; for (const it of [..._mediaPool]) removeMedia(it.id, true); }
     for (const e of d.list) {
       if (_mediaPool.length >= PRJ_LIMITS.media) { r.skipped++; continue; }
       let blob = null;
@@ -983,6 +1022,10 @@ const _PRJ_APPLY = {
       if (!blob) { r.skipped++; _prjWarn(R, 'media', 'file', e.name); continue; }
       const file = new File([blob], e.name, { type: e.file.t });
       const item = { id: 'm' + (++_poolSeq), kind: e.kind, name: e.name, file, thumb: e.kind === 'img' ? URL.createObjectURL(file) : null };
+      // n° DMX du fichier (pris sur une réservation), sinon comme un ajout ; null : sans n°
+      if (e.dmx && !mediaByDmx(e.dmx)) mediaDmxTake(item, e.dmx);
+      else if (e.dmx) mediaDmxOnAdd(item);
+      else item.dmx = null;
       _mediaPool.push(item);
       if (e.kind === 'vid') makeVideoThumb(item);
       maps.media.set(e.id, item.id);
@@ -1143,7 +1186,7 @@ async function _prjRefresh(done) {
     loadSavedSeqs();
     renderSeq();
   }
-  if (has('memories')) { loadColorMemories(); renderColorMemories(); loadFxMemories(); renderFxMemories(); }
+  if (has('memories')) { loadColorMemories(); renderColorMemories(); loadFxMemories(); renderFxMemories(); dmxSlotsChanged('all'); }
   if (has('media')) { renderPool(); sendPoolOrder(); schedulePreload(); }
 }
 // Applique les sections want d'un projet ouvert (p) ; clearMissing : sections absentes vidées

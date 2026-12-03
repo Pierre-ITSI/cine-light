@@ -109,6 +109,7 @@ function gwStart() {
   });
   _gw = { engine, pendingTrig: [], trigChain: Promise.resolve(), statsTimer: setInterval(gwStatsTick, 1000) };
   gwSyncTriggerEntries();
+  gwSyncSlots();
   engine.start();
   gwListen();
   gwRender();
@@ -312,6 +313,12 @@ function gwSyncTriggerEntries() {
     sms: callList.sms.slice(0, CALL_LIST_DMX_ITEMS).map(conv),
   });
   ringPreloadGatewayEntries();
+}
+
+// Emplacements DMX (63-dmx-slots.js) : effets enregistrés (canal 17) et n° de
+// média (canaux 12 et 18) → position dans le pool ; un n° libre ne change rien
+function gwSyncSlots() {
+  if (_gw) _gw.engine.setSlots(dmxSlotTable());
 }
 
 // ── Patch ──

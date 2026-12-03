@@ -12,7 +12,7 @@
 // confirmation ; le retrait lui-même : 29-revoke.js.
 // Modèle (registre, cible, état de chaque écran) : 28-screens.js.
 let _svOpen = false;
-let _sheet = null;           // feuille ouverte : { kind: 'target' | 'rename' | 'screenGroups' | 'group' | 'chatName' | 'chatMenu' | 'chatThread' | 'seqName' | 'seqMenu' | 'seq…' | 'install' | 'callers' | 'callerMenu' | 'callerName' | 'callName' | 'callMenu' | 'callAll' | 'callDmx', … }
+let _sheet = null;           // feuille ouverte : { kind: 'target' | 'rename' | 'screenGroups' | 'group' | 'chatName' | 'chatMenu' | 'chatThread' | 'seqName' | 'seqMenu' | 'seq…' | 'install' | 'callers' | 'callerMenu' | 'callerName' | 'callName' | 'callMenu' | 'callAll' | 'callDmx' | 'fxsSave' | 'fxsList' | 'fxsMenu' | 'fxsRename' | 'mdxAssign', … }
 const _uiHtml = new Map();   // dernier HTML posé par conteneur (pas de re-rendu inutile pendant un geste)
 
 function _setHtml(el, html) {
@@ -113,6 +113,11 @@ function renderSheet(focus) {
     const c = projectSheetContent(s);
     if (!c) { closeSheet(); return; }
     t = c.title; h = c.html; form = c.form;
+  } else if (s.kind.startsWith('fxs') || s.kind === 'mdxAssign') {
+    // Emplacements DMX (maquette « Emplacements DMX », 65-dmx-slots-ui.js) : effets enregistrés, n° DMX des médias
+    const c = s.kind === 'mdxAssign' ? mediaDmxSheetContent(s) : dmxSlotsSheetContent(s);
+    if (!c) { closeSheet(); return; }
+    t = c.title; h = c.html; form = c.form;
   } else if (s.kind === 'install') {
     // Installer l'application (maquettes 35, 90-pwa.js)
     const c = pwaSheetContent();
@@ -210,6 +215,7 @@ function sheetSave() {
   if (s.kind === 'callerName') { callerSheetSave(s, inp.value); return; } // 79-callers.js
   if (s.kind === 'callName') { callListSheetSave(s, inp.value); return; } // 82-call-list.js
   if (s.kind === 'prjName' || s.kind === 'prjNew') { projectSheetSave(s, inp.value); return; } // 74-project-ui.js
+  if (s.kind === 'fxsSave' || s.kind === 'fxsRename') { dmxSlotsSheetSave(s, inp.value); return; } // 65-dmx-slots-ui.js
   if (s.kind === 'rename') scrRenameScreen(s.id, inp.value);
   else if (s.kind === 'group') {
     const members = [...s.members].filter(scrKnown);

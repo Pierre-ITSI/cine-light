@@ -507,6 +507,80 @@ input[type="color"]::-moz-color-swatch{border:none;border-radius:5px}
 .mnav-vis{color:var(--text-2)}
 .mnav-inview-live{font-size:var(--fs-caption);color:var(--green)}
 .mnav-inview-live::before{content:'● '}
+/* ══ Emplacements DMX (65-dmx-slots-ui.js) : effets enregistrés, n° DMX des médias ══
+   Thème sombre seulement (jetons de 01-tokens.css). */
+
+/* Onglet Effets : panneau */
+.fxs-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-2)}
+.fxs-cnt{font:500 var(--fs-label) var(--font-mono);color:var(--text-2);text-transform:none;letter-spacing:0}
+.fxs-strip{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--sp-3)}
+.fxs-strip:empty{display:none}
+.fxs-n{min-width:32px;height:28px;padding:0 6px;border-radius:var(--r-sm);display:inline-flex;align-items:center;justify-content:center;
+  font:600 var(--fs-label) var(--font-mono);font-variant-numeric:tabular-nums;background:var(--accent-soft);color:var(--accent-text);border:1px solid transparent}
+.fxs-n.free,.fxs-badge.free{background:transparent;color:var(--text-3);border:1px dashed var(--border-strong)}
+
+/* Pastille de n° (listes, feuilles) */
+.fxs-badge{flex:none;min-width:34px;height:34px;padding:0 6px;border-radius:var(--r-sm);display:inline-flex;align-items:center;justify-content:center;
+  font:700 var(--fs-secondary) var(--font-mono);font-variant-numeric:tabular-nums;background:var(--accent);color:var(--on-accent);border:1px solid transparent}
+
+/* Feuille « Enregistrer pour le DMX » */
+.fxs-cur{display:flex;flex-direction:column;gap:2px;padding:var(--sp-2) 0}
+.fxs-cur-t{font-weight:700;color:var(--text)}
+.fxs-cur-s,.fxs-row-sub,.mdx-rng{font-size:var(--fs-label);color:var(--text-2)}
+.fxs-chips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:var(--sp-1) 0}
+.mdx-chips{grid-template-columns:repeat(5,1fr)}
+.fxs-cp{min-height:var(--tap);border-radius:var(--r-sm);border:1px dashed var(--border-strong);background:transparent;color:var(--text-2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;cursor:pointer;padding:2px}
+.fxs-cp b{font:700 var(--fs-secondary) var(--font-mono);font-variant-numeric:tabular-nums;color:var(--text)}
+.fxs-cp small{font-size:var(--fs-caption);line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fxs-cp.taken{border-style:solid;border-color:var(--border);background:var(--surface-3)}
+.fxs-cp.here{border-style:solid;border-color:var(--accent)}
+.fxs-cp.on{border-style:solid;border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.fxs-cp.on b{color:var(--on-accent)}
+.fxs-other{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);font-size:var(--fs-secondary);color:var(--text-2);margin:var(--sp-1) 0}
+.fxs-other .text-input{width:84px;text-align:center;font-family:var(--font-mono)}
+.fxs-err{margin:0;color:var(--danger);font-size:var(--fs-secondary)}
+.fxs-res{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);margin:var(--sp-1) 0;border-radius:var(--r-sm);background:var(--bg);border:1px solid var(--border);font-size:var(--fs-secondary);color:var(--text-2)}
+.fxs-res b{font-family:var(--font-mono);font-variant-numeric:tabular-nums;color:var(--text)}
+.fxs-res.warn{border-color:var(--warning);background:var(--warning-soft);color:var(--text)}
+.fxs-res.warn .ic,.fxs-warn .ic,.fxs-tag.warn .ic{color:var(--warning)}
+.fxs-warn{display:inline-flex;align-items:center;gap:4px;color:var(--text)}
+
+/* Feuille « Emplacements DMX » : liste */
+.fxs-list-head{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2);padding:0 0 var(--sp-2);font-size:var(--fs-secondary);color:var(--text-2)}
+.fxs-list-head b{color:var(--text)}
+.fxs-list-head .chip:disabled{opacity:.45}
+.fxs-row{display:flex;align-items:center;gap:var(--sp-2);min-height:56px;border-bottom:1px solid var(--border)}
+.fxs-row.free{gap:var(--sp-3);padding:var(--sp-1) 0}
+.fxs-row-main{flex:1;min-width:0;display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-2) 0;background:none;border:0;color:var(--text);text-align:left;cursor:pointer}
+.fxs-row-txt{min-width:0;display:flex;flex-direction:column;gap:2px}
+.fxs-row-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fxs-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.fxs-tag{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:var(--r-pill);border:1px solid var(--border-strong);font-size:var(--fs-caption);color:var(--text-2);white-space:nowrap}
+.fxs-tag.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.fxs-tag.warn{border-color:var(--warning);color:var(--text)}
+.fxs-play{flex:none;width:var(--tap);height:var(--tap);border-radius:50%;border:1px solid var(--border-strong);background:var(--surface-3);color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+
+/* Onglet Média : pastille de n° DMX sur la tuile (bouton : zone de toucher agrandie) */
+.pool-tile .pool-num{border:0;cursor:pointer;font-family:var(--font-mono)}
+.pool-tile .pool-num::after{content:'';position:absolute;inset:-12px}
+.pool-tile .pool-num.free{background:rgba(0,0,0,.55);color:var(--text);outline:1px dashed var(--text-2);outline-offset:-1px}
+.mdx-seg{margin-bottom:var(--sp-3)}
+.mdx-slots{margin-bottom:var(--sp-2)}
+.mdx-row{display:flex;align-items:center;gap:var(--sp-2);min-height:56px;border-bottom:1px solid var(--border)}
+.mdx-main{flex:1;min-width:0;display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-1) 0;background:none;border:0;color:var(--text);text-align:left;cursor:pointer;font:inherit}
+.mdx-row.free .mdx-main,.mdx-row.absent .mdx-main{cursor:default}
+.mdx-row.free .mdx-name{font-weight:400;color:var(--text-2)}
+.mdx-row.absent .mdx-name{color:var(--text-2)}
+.mdx-row.nodmx{width:100%}
+.mdx-th{flex:none;width:44px;height:32px;border-radius:var(--r-sm);overflow:hidden;background:var(--surface-3);display:inline-flex;align-items:center;justify-content:center;color:var(--text-2)}
+.mdx-th img{width:100%;height:100%;object-fit:cover}
+.mdx-txt{min-width:0;display:flex;flex-direction:column;gap:1px}
+.mdx-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mdx-rng{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.mdx-x{flex:none;width:var(--tap);height:var(--tap);border:0;background:none;color:var(--text-2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.mdx-none-h{margin-top:var(--sp-3)}
+.mdx-actions{flex-wrap:wrap}
 /* ══ Passerelle DMX (maquettes validées 14 à 17) ══
    Préfixe gw- propre à la passerelle. */
 #dmx-gateway{display:none;position:fixed;inset:0;z-index:300;overflow-y:auto;overflow-x:hidden;background:linear-gradient(135deg,#1a2a3a 0%,#0a0a0f 100%);color:var(--text);font-family:'DM Mono',monospace;padding:calc(22px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
@@ -3617,6 +3691,15 @@ body.nv-plateau #content-scn .sq-mode{margin-top:var(--sp-3)}
       <div id="fxMemGrid" class="memory-grid"></div>
       <div id="fxMemEmpty" class="media-pool-empty">Lancez un effet, réglez-le, puis « Enregistrer ».</div>
     </div>
+    <!-- Emplacements DMX : effets enregistrés appelés par la console, canal 17 de l'Étendu 18 (65-dmx-slots-ui.js) -->
+    <div class="panel" id="fxSlotsPanel">
+      <div class="panel-label fxs-head"><span>Emplacements DMX</span><span class="fxs-cnt" id="fxSlotsCount">0 / 255</span></div>
+      <div class="fxs-strip" id="fxSlotsStrip"></div>
+      <div class="memory-actions">
+        <button class="memory-save-btn" id="fxSlotSaveBtn" onclick="openFxSlotSave()" disabled><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg> Enregistrer pour le DMX</button>
+        <button class="memory-update-btn" id="fxSlotListBtn" onclick="openFxSlotsList()">Voir la liste <svg class="ic ic-trail" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+      </div>
+    </div>
   </div>
 
   <div class="tab-content" id="content-media">
@@ -3639,7 +3722,12 @@ body.nv-plateau #content-scn .sq-mode{margin-top:var(--sp-3)}
       </div>
       <input type="file" id="mediaImgInput" accept="image/*" multiple style="display:none" onchange="onAddImages(this.files);this.value=''">
       <input type="file" id="mediaVidInput" accept="video/*" multiple style="display:none" onchange="onAddVideos(this.files);this.value=''">
+      <div class="chips-wrap seg mdx-seg" id="mediaDmxSeg" role="tablist" aria-label="Pool média" style="display:none">
+        <button type="button" class="chip active" role="tab" aria-selected="true" id="mdxSeg-pool" onclick="setMediaDmxView('pool')">Pool</button>
+        <button type="button" class="chip" role="tab" aria-selected="false" id="mdxSeg-slots" onclick="setMediaDmxView('slots')">Emplacements DMX</button>
+      </div>
       <div id="mediaPool" class="media-pool"></div>
+      <div id="mediaDmxSlots" class="mdx-slots" style="display:none"></div>
       <div id="mediaPoolEmpty" class="media-pool-empty">Ajoutez des images ou vidéos, puis touchez-les pour les diffuser.</div>
       <div id="mediaInView" class="mnav-inview" style="display:none" aria-live="polite">
         <img id="mediaInViewThumb" alt="">
@@ -4373,7 +4461,7 @@ body.nv-plateau #content-scn .sq-mode{margin-top:var(--sp-3)}
       <label class="gw-field">Univers<input type="text" inputmode="numeric" id="gwMonUniverse" autocomplete="off" onchange="gwMonitorEdit()"></label>
       <label class="gw-field">Adresse<input type="text" inputmode="numeric" id="gwMonAddress" autocomplete="off" onchange="gwMonitorEdit()"></label>
       <label class="gw-field gw-field-mode">Mode<select id="gwMonMode" onchange="gwMonitorEdit()">
-        <option value="extended16">Étendu 16</option><option value="standard8">Standard 8</option><option value="color5">Couleur 5</option><option value="simple3">Simple 3</option>
+        <option value="extended16">Étendu 16</option><option value="extended18">Étendu 18</option><option value="standard8">Standard 8</option><option value="color5">Couleur 5</option><option value="simple3">Simple 3</option>
       </select></label>
     </div>
     <div class="gw-card gw-chs">
@@ -4987,6 +5075,8 @@ const LIMITS = Object.freeze({
   screenGroups: 16,
   screenNameChars: 40,
   dmxMediaSlots: 25,
+  dmxSavedEffects: 255,
+  dmxSlotPage: 32,
   keyIdChars: 11,
   exchangeIdChars: 16,
   notifAgoMinutes: 10_080,
@@ -5057,19 +5147,33 @@ const ICE = object({
 const STROBE_FREQ = num(...LIMITS.strobeFreqHz);
 const STROBE_DUR = num(...LIMITS.strobeFlashMs);
 
+const DMX_EFFECT_BUILTIN = object({
+  name: req(oneOf(...EFFECT_NAMES), 'effet'),
+  speed: req(num(0.01, 240), 'vitesse dans l’unité de l’effet'),
+  intensity: req(int(0, 100), 'intensité % (= dimmer de la console)'),
+});
+const DMX_EFFECT_SAVED = object({
+  slot: req(int(1, LIMITS.dmxSavedEffects), 'n° de l’effet enregistré (canal 17 de l’Étendu 18)'),
+  intensity: req(int(0, 100), 'dimmer de la console %, appliqué à l’intensité enregistrée'),
+  speed: opt(num(0.01, 240), 'vitesse lue sur le canal Vitesse (absent : vitesse figée de l’emplacement)'),
+});
+const DMX_SLOT = object({
+  n: req(int(1, LIMITS.dmxSavedEffects), 'n° d’emplacement (valeur du canal 17)'),
+  effect: req(oneOf(...EFFECT_NAMES), 'effet'),
+  params: req(EFFECT_PARAMS, 'réglages figés (mêmes champs que le message effect)'),
+  speed: req(oneOf('fixed', 'channel'), 'vitesse figée, ou lue sur le canal Vitesse effet'),
+});
+
 const DMX_LOOK = object({
   color: req(HEX, 'couleur #rrggbb, dimmer et mélange couleur/blanc déjà appliqués'),
   strobe: opt(object({
     freq: req(STROBE_FREQ, 'fréquence Hz (la passerelle émet 0,5–30)'),
     dur: req(STROBE_DUR, 'durée du flash ms'),
   }), 'stroboscope actif (absent = pas de strobe)'),
-  effect: opt(object({
-    name: req(oneOf(...EFFECT_NAMES), 'effet'),
-    speed: req(num(0.01, 240), 'vitesse dans l’unité de l’effet'),
-    intensity: req(int(0, 100), 'intensité % (= dimmer de la console)'),
-  }), 'effet en cours (absent = aucun)'),
+  effect: opt(v => DMX_EFFECT_BUILTIN(v) || DMX_EFFECT_SAVED(v), 'effet en cours (absent = aucun) : intégré { name, speed, intensity } '
+    + 'ou enregistré (Étendu 18) { slot, intensity, speed? }, réglages dans la table dmx:slots de l’écran'),
   media: opt(object({
-    index: req(int(1, LIMITS.dmxMediaSlots), 'n° du média dans le pool (1–25)'),
+    index: req(int(1, LIMITS.poolSize), 'position dans le pool (ordre media:order) du média appelé par son n° DMX'),
     playback: req(oneOf('play', 'pause', 'loop', 'rewind'), 'lecture, pause, boucle, retour au début et pause'),
   }), 'média affiché (absent = média masqué)'),
   blackout: opt(oneOf(true), 'noir total (absent = écran allumé)'),
@@ -5684,6 +5788,24 @@ const SPECS = {
       seq: req(int(0, 0xffff), 'compteur 16 bits de la passerelle (rebouclage 65535 → 0)'),
       live: req(bool, 'signal console présent (priorité console)'),
       look: req(DMX_LOOK, 'look à afficher'),
+    },
+  },
+
+  'dmx:slots': {
+    dir: 'r2s', src: ['web'],
+    doc: 'Table des effets enregistrés pour la console (canal 17 de l’Étendu 18, docs/DMX.md), envoyée à tous les écrans par la '
+      + 'télécommande, comme media:order : au démarrage de la passerelle, à chaque modification et à la resynchronisation. '
+      + 'Page p = emplacements 32p+1 à 32p+32 ; elle REMPLACE cette plage sur l’écran (un n° absent est libre). L’écran la garde '
+      + '(hors ligne, passerelle redémarrée).',
+    fields: {
+      page: req(int(0, Math.ceil(LIMITS.dmxSavedEffects / LIMITS.dmxSlotPage) - 1), 'page (0–7)'),
+      effects: req(arrayOf(DMX_SLOT, LIMITS.dmxSlotPage), 'emplacements de la page, sans doublon'),
+    },
+    refine: m => {
+      const ns = m.effects.map((/** @type {any} */ e) => e.n);
+      if (!unique(ns)) return 'dmx:slots : n° en double';
+      const lo = m.page * LIMITS.dmxSlotPage + 1, hi = lo + LIMITS.dmxSlotPage - 1;
+      return ns.every((/** @type {number} */ n) => n >= lo && n <= hi) ? null : 'dmx:slots : n° hors de la page';
     },
   },
 
@@ -7804,6 +7926,10 @@ const EFFECTS = Object.freeze([
 const EFFECT_NAMES = Object.freeze(EFFECTS.map((e) => e.name));
 
 const MEDIA_ITEMS = 25;
+const SAVED_EFFECT_ITEMS = 255;
+const MEDIA_NUMBERS = 255;
+const MEDIA_INDEX_MAX = 500;
+const SLOT_SPEED = Object.freeze(['fixed', 'channel']);
 const CALL_ITEMS = 20;
 const SMS_ITEMS = 20;
 
@@ -7813,6 +7939,11 @@ function slotOf(v, items) {
   if (v === 0) return 0;
   const n = Math.floor(v / 10);
   return n >= 1 && n <= items ? n : null;
+}
+
+function directOf(v, items) {
+  if (v === 0) return 0;
+  return v >= 1 && v <= items ? v : null;
 }
 
 const full = (label) => [{ from: 0, to: 255, label }];
@@ -7853,6 +7984,71 @@ const STROBE = {
     { from: 1, to: 255, label: '0,5 → 30 Hz : f = 0,5 + (v − 1) × 29,5 / 254' },
   ],
 };
+
+const EXTENDED16_CHANNELS = [
+  { n: 1, key: 'dimmer', label: 'Dimmer', default: 0, ranges: full('0 → 100 % (octet fort du 16 bits) ; maître des effets aussi') },
+  { n: 2, key: 'dimmerFine', label: 'Dimmer Fine', default: 0, ranges: full('Octet faible du 16 bits') },
+  { n: 3, ...red(255) },
+  { n: 4, ...green(255) },
+  { n: 5, ...blue(255) },
+  { n: 6, ...CCT },
+  { n: 7, ...TINT },
+  { n: 8, ...MIX },
+  { n: 9, ...STROBE },
+  {
+    n: 10, key: 'effect', label: 'Effet', default: 0,
+    ranges: slotRanges(EFFECTS.length, (n) => EFFECTS[n - 1].label + ' (' + EFFECTS[n - 1].name + ')', 'Aucun effet'),
+  },
+  {
+    n: 11, key: 'effectSpeed', label: 'Vitesse effet', default: 128,
+    ranges: full('Plage de vitesse de l\'effet : s = min + v/255 × (max − min)'),
+  },
+  {
+    n: 12, key: 'media', label: 'Média', default: 0,
+    ranges: slotRanges(MEDIA_ITEMS, (n) => 'Média n° ' + n, 'Masquer le média'),
+  },
+  {
+    n: 13, key: 'playback', label: 'Lecture', default: 0,
+    ranges: [
+      { from: 0, to: 63, label: 'Lecture' },
+      { from: 64, to: 127, label: 'Pause' },
+      { from: 128, to: 191, label: 'Lecture en boucle' },
+      { from: 192, to: 255, label: 'Retour au début et pause' },
+    ],
+  },
+  {
+    n: 14, key: 'call', label: 'Appel', default: 0,
+    ranges: slotRanges(CALL_ITEMS, (n) => 'Déclenche l\'appel n° ' + n, 'Raccrocher (fin ou refus de l\'appel en cours)'),
+  },
+  {
+    n: 15, key: 'sms', label: 'SMS', default: 0,
+    ranges: slotRanges(SMS_ITEMS, (n) => 'Déclenche le SMS n° ' + n, 'Fermer la notification'),
+  },
+  {
+    n: 16, key: 'screen', label: 'Écran', default: 0,
+    ranges: [
+      { from: 0, to: 127, label: 'Écran allumé' },
+      { from: 128, to: 255, label: 'Blackout (noir total, média et effet compris)' },
+    ],
+  },
+];
+
+const EXTENDED18_EXTRA = [
+  {
+    n: 17, key: 'savedEffect', label: 'Effet enregistré', default: 0,
+    ranges: [
+      { from: 0, to: 0, label: 'Aucun : le canal 10 (Effet) décide' },
+      { from: 1, to: SAVED_EFFECT_ITEMS, label: 'Effet enregistré n° 1 à 255 (valeur = n°) ; emplacement libre : pas de changement' },
+    ],
+  },
+  {
+    n: 18, key: 'mediaNumber', label: 'Média n°', default: 0,
+    ranges: [
+      { from: 0, to: 0, label: 'Aucun : le canal 12 (Média) décide' },
+      { from: 1, to: MEDIA_NUMBERS, label: 'Média n° 1 à 255 (valeur = n°) ; n° libre : pas de changement' },
+    ],
+  },
+];
 
 const PERSONALITIES = Object.freeze({
   simple3: {
@@ -7896,53 +8092,13 @@ const PERSONALITIES = Object.freeze({
     id: 'extended16',
     name: 'Étendu 16',
     footprint: 16,
-    channels: [
-      { n: 1, key: 'dimmer', label: 'Dimmer', default: 0, ranges: full('0 → 100 % (octet fort du 16 bits) ; maître des effets aussi') },
-      { n: 2, key: 'dimmerFine', label: 'Dimmer Fine', default: 0, ranges: full('Octet faible du 16 bits') },
-      { n: 3, ...red(255) },
-      { n: 4, ...green(255) },
-      { n: 5, ...blue(255) },
-      { n: 6, ...CCT },
-      { n: 7, ...TINT },
-      { n: 8, ...MIX },
-      { n: 9, ...STROBE },
-      {
-        n: 10, key: 'effect', label: 'Effet', default: 0,
-        ranges: slotRanges(EFFECTS.length, (n) => EFFECTS[n - 1].label + ' (' + EFFECTS[n - 1].name + ')', 'Aucun effet'),
-      },
-      {
-        n: 11, key: 'effectSpeed', label: 'Vitesse effet', default: 128,
-        ranges: full('Plage de vitesse de l\'effet : s = min + v/255 × (max − min)'),
-      },
-      {
-        n: 12, key: 'media', label: 'Média', default: 0,
-        ranges: slotRanges(MEDIA_ITEMS, (n) => 'Média n° ' + n + ' du pool', 'Masquer le média'),
-      },
-      {
-        n: 13, key: 'playback', label: 'Lecture', default: 0,
-        ranges: [
-          { from: 0, to: 63, label: 'Lecture' },
-          { from: 64, to: 127, label: 'Pause' },
-          { from: 128, to: 191, label: 'Lecture en boucle' },
-          { from: 192, to: 255, label: 'Retour au début et pause' },
-        ],
-      },
-      {
-        n: 14, key: 'call', label: 'Appel', default: 0,
-        ranges: slotRanges(CALL_ITEMS, (n) => 'Déclenche l\'appel n° ' + n, 'Raccrocher (fin ou refus de l\'appel en cours)'),
-      },
-      {
-        n: 15, key: 'sms', label: 'SMS', default: 0,
-        ranges: slotRanges(SMS_ITEMS, (n) => 'Déclenche le SMS n° ' + n, 'Fermer la notification'),
-      },
-      {
-        n: 16, key: 'screen', label: 'Écran', default: 0,
-        ranges: [
-          { from: 0, to: 127, label: 'Écran allumé' },
-          { from: 128, to: 255, label: 'Blackout (noir total, média et effet compris)' },
-        ],
-      },
-    ],
+    channels: EXTENDED16_CHANNELS,
+  },
+  extended18: {
+    id: 'extended18',
+    name: 'Étendu 18',
+    footprint: 18,
+    channels: EXTENDED16_CHANNELS.concat(EXTENDED18_EXTRA),
   },
 });
 
@@ -7983,16 +8139,19 @@ function effectSpeed(effect, v) {
 const OFF_STROBE = Object.freeze({ active: false, freq: 0, dur: 0 });
 
 class FixtureDecoder {
-  constructor(personality) {
+  constructor(personality, slots) {
     const p = getPersonality(personality);
     if (!p) throw new RangeError('Personnalité inconnue : ' + personality);
     this.personality = p;
+    this.slots = slots || null;
     this.reset();
   }
 
   reset() {
     this.effectSlot = 0;
     this.mediaSlot = 0;
+    this.savedSlot = 0;
+    this.mediaNumber = 0;
     this.callSlot = null;
     this.smsSlot = null;
   }
@@ -8019,18 +8178,37 @@ class FixtureDecoder {
           strobe: decodeStrobe(ch(8)), effect: null, media: null, blackout: false,
         };
         break;
-      case 'extended16': {
+      case 'extended16':
+      case 'extended18': {
         const dimmer = ((ch(1) << 8) | ch(2)) / 65535;
+        const intensity = Math.round(dimmer * 100);
         const fx = slotOf(ch(10), EFFECTS.length);
         if (fx !== null) this.effectSlot = fx;
         const media = slotOf(ch(12), MEDIA_ITEMS);
-        if (media !== null) this.mediaSlot = media;
-        const effect = this.effectSlot ? EFFECTS[this.effectSlot - 1] : null;
+        if (media !== null && (media === 0 || this._mediaFree(media) === false)) this.mediaSlot = media;
+        let saved = null;
+        if (this.personality.id === 'extended18') {
+          const s = directOf(ch(17), SAVED_EFFECT_ITEMS);
+          if (s === 0 || (s !== null && this._savedEffect(s))) this.savedSlot = s;
+          const m = directOf(ch(18), MEDIA_NUMBERS);
+          if (m === 0 || (m !== null && this._mediaFree(m) === false)) this.mediaNumber = m;
+          saved = this.savedSlot ? this._savedEffect(this.savedSlot) : null;
+        }
+        let effect = null;
+        if (saved) {
+          effect = { slot: this.savedSlot, intensity };
+          const def = saved.speed === 'channel' ? EFFECTS.find((e) => e.name === saved.name) : null;
+          if (def) effect.speed = effectSpeed(def, ch(11));
+        } else if (this.effectSlot) {
+          const e = EFFECTS[this.effectSlot - 1];
+          effect = { name: e.name, speed: effectSpeed(e, ch(11)), intensity };
+        }
+        const index = this._mediaIndex(this.mediaNumber || this.mediaSlot);
         look = {
           color: mixed(dimmer, ch(3), ch(4), ch(5), ch(6), ch(7), ch(8)),
           strobe: decodeStrobe(ch(9)),
-          effect: effect ? { name: effect.name, speed: effectSpeed(effect, ch(11)), intensity: Math.round(dimmer * 100) } : null,
-          media: this.mediaSlot ? { index: this.mediaSlot, playback: playbackOf(ch(13)) } : null,
+          effect,
+          media: index ? { index, playback: playbackOf(ch(13)) } : null,
           blackout: ch(16) >= 128,
         };
         const call = this._edge('callSlot', slotOf(ch(14), CALL_ITEMS));
@@ -8043,6 +8221,25 @@ class FixtureDecoder {
         throw new RangeError('Personnalité sans décodeur : ' + this.personality.id);
     }
     return { look, triggers };
+  }
+
+  _savedEffect(n) {
+    const t = this.slots && this.slots.effects;
+    const e = t ? t.get(n) : null;
+    return e && EFFECT_NAMES.includes(e.name) ? e : null;
+  }
+
+  _mediaFree(n) {
+    const t = this.slots && this.slots.media;
+    return t ? !t.has(n) : false;
+  }
+
+  _mediaIndex(n) {
+    if (!n) return 0;
+    const t = this.slots && this.slots.media;
+    if (!t) return n;
+    const i = t.get(n);
+    return Number.isInteger(i) && i >= 1 && i <= MEDIA_INDEX_MAX ? i : 0;
   }
 
   _edge(key, slot) {
@@ -8058,15 +8255,18 @@ function mixed(dimmer, r, g, b, cctV, tintV, mixV) {
   return mixColor({ kelvin: dmxToKelvin(cctV), gm: dmxToTint(tintV), wheel: { r, g, b }, crossfade: 1 - mixV / 255, dimmer });
 }
 
-function decode(personality, slice) {
-  return new FixtureDecoder(personality).decode(slice).look;
+function decode(personality, slice, slots) {
+  return new FixtureDecoder(personality, slots).decode(slice).look;
 }
-  return { STROBE_FREQ_MIN, STROBE_FREQ_MAX, STROBE_DUR_MIN, STROBE_DUR_AUTO_MAX, EFFECTS, EFFECT_NAMES, MEDIA_ITEMS, CALL_ITEMS, SMS_ITEMS, PLAYBACK, slotOf, PERSONALITIES, PERSONALITY_IDS, getPersonality, footprint, defaultSlice, decodeStrobe, playbackOf, effectSpeed, FixtureDecoder, decode };
+  return { STROBE_FREQ_MIN, STROBE_FREQ_MAX, STROBE_DUR_MIN, STROBE_DUR_AUTO_MAX, EFFECTS, EFFECT_NAMES, MEDIA_ITEMS, SAVED_EFFECT_ITEMS, MEDIA_NUMBERS, MEDIA_INDEX_MAX, SLOT_SPEED, CALL_ITEMS, SMS_ITEMS, PLAYBACK, slotOf, directOf, PERSONALITIES, PERSONALITY_IDS, getPersonality, footprint, defaultSlice, decodeStrobe, playbackOf, effectSpeed, FixtureDecoder, decode };
 })();
 // ── messages.js ──
 __m["messages.js"] = (function () {
-  const { EFFECTS, EFFECT_NAMES, MEDIA_ITEMS, PLAYBACK, STROBE_FREQ_MIN, STROBE_FREQ_MAX, STROBE_DUR_MIN } = __m["personalities.js"];
+  const { EFFECTS, EFFECT_NAMES, MEDIA_INDEX_MAX, PLAYBACK, STROBE_FREQ_MIN, STROBE_FREQ_MAX, STROBE_DUR_MIN, SAVED_EFFECT_ITEMS, SLOT_SPEED } = __m["personalities.js"];
 const MSG_LOOK = 'dmx:look';
+const MSG_SLOTS = 'dmx:slots';
+const SLOT_PAGE_SIZE = 32;
+const SLOT_PAGES = Math.ceil(SAVED_EFFECT_ITEMS / SLOT_PAGE_SIZE);
 const SCREEN_ID_RE = /^[A-Za-z0-9_-]{8,32}$/;
 const MAX_TARGET_SCREENS = 64;
 const STROBE_DUR_WIRE_MAX = 2000;
@@ -8074,7 +8274,9 @@ const HEX_RE = /^#[0-9a-f]{6}$/i;
 
 function lookKey(l) {
   const s = l.strobe && l.strobe.active ? l.strobe.freq + '/' + l.strobe.dur : '-';
-  const e = l.effect ? l.effect.name + '/' + l.effect.speed + '/' + l.effect.intensity : '-';
+  const e = !l.effect ? '-' : l.effect.slot
+    ? 'n' + l.effect.slot + '/' + (l.effect.speed === undefined ? '' : l.effect.speed) + '/' + l.effect.intensity
+    : l.effect.name + '/' + l.effect.speed + '/' + l.effect.intensity;
   const m = l.media ? l.media.index + '/' + l.media.playback : '-';
   return l.color + '|' + s + '|' + e + '|' + m + '|' + (l.blackout ? 1 : 0);
 }
@@ -8082,7 +8284,10 @@ function lookKey(l) {
 function encodeLook(l) {
   const w = { color: l.color };
   if (l.strobe && l.strobe.active) w.strobe = { freq: l.strobe.freq, dur: l.strobe.dur };
-  if (l.effect) w.effect = { name: l.effect.name, speed: l.effect.speed, intensity: l.effect.intensity };
+  if (l.effect && l.effect.slot) {
+    w.effect = { slot: l.effect.slot, intensity: l.effect.intensity };
+    if (l.effect.speed !== undefined) w.effect.speed = l.effect.speed;
+  } else if (l.effect) w.effect = { name: l.effect.name, speed: l.effect.speed, intensity: l.effect.intensity };
   if (l.media) w.media = { index: l.media.index, playback: l.media.playback };
   if (l.blackout) w.blackout = true;
   return w;
@@ -8100,13 +8305,20 @@ function expandLook(w) {
     look.strobe = { active: true, freq: w.strobe.freq, dur: w.strobe.dur };
   }
   if (w.effect !== undefined) {
-    const i = isObj(w.effect) ? EFFECT_NAMES.indexOf(w.effect.name) : -1;
-    if (i === -1 || !inRange(w.effect.speed, EFFECTS[i].min, EFFECTS[i].max)
-      || !Number.isInteger(w.effect.intensity) || w.effect.intensity < 0 || w.effect.intensity > 100) return null;
-    look.effect = { name: EFFECTS[i].name, speed: w.effect.speed, intensity: w.effect.intensity };
+    if (!isObj(w.effect) || !Number.isInteger(w.effect.intensity) || w.effect.intensity < 0 || w.effect.intensity > 100) return null;
+    if (w.effect.slot !== undefined) {
+      if (w.effect.name !== undefined || !Number.isInteger(w.effect.slot) || w.effect.slot < 1 || w.effect.slot > SAVED_EFFECT_ITEMS
+        || (w.effect.speed !== undefined && !inRange(w.effect.speed, 0.01, 240))) return null;
+      look.effect = { slot: w.effect.slot, intensity: w.effect.intensity };
+      if (w.effect.speed !== undefined) look.effect.speed = w.effect.speed;
+    } else {
+      const i = EFFECT_NAMES.indexOf(w.effect.name);
+      if (i === -1 || !inRange(w.effect.speed, EFFECTS[i].min, EFFECTS[i].max)) return null;
+      look.effect = { name: EFFECTS[i].name, speed: w.effect.speed, intensity: w.effect.intensity };
+    }
   }
   if (w.media !== undefined) {
-    if (!isObj(w.media) || !Number.isInteger(w.media.index) || w.media.index < 1 || w.media.index > MEDIA_ITEMS
+    if (!isObj(w.media) || !Number.isInteger(w.media.index) || w.media.index < 1 || w.media.index > MEDIA_INDEX_MAX
       || PLAYBACK.indexOf(w.media.playback) === -1) return null;
     look.media = { index: w.media.index, playback: w.media.playback };
   }
@@ -8138,7 +8350,28 @@ function triggerMessage(trigger, entry, screens) {
   msg.target = target;
   return msg;
 }
-  return { MSG_LOOK, SCREEN_ID_RE, MAX_TARGET_SCREENS, lookKey, encodeLook, expandLook, isNewerSeq, chunkScreens, triggerMessage };
+
+function slotPage(n) {
+  return Math.floor((n - 1) / SLOT_PAGE_SIZE);
+}
+
+function slotMessages(list, pages) {
+  const want = Array.isArray(pages) ? pages : Array.from({ length: SLOT_PAGES }, (_, i) => i);
+  const out = [];
+  for (const page of [...new Set(want)].sort((a, b) => a - b)) {
+    if (!Number.isInteger(page) || page < 0 || page >= SLOT_PAGES) continue;
+    const effects = [];
+    for (const e of list) {
+      if (!isObj(e) || !Number.isInteger(e.n) || e.n < 1 || e.n > SAVED_EFFECT_ITEMS || slotPage(e.n) !== page) continue;
+      if (EFFECT_NAMES.indexOf(e.effect) === -1 || effects.some((x) => x.n === e.n)) continue;
+      effects.push({ n: e.n, effect: e.effect, params: isObj(e.params) ? e.params : {}, speed: SLOT_SPEED.includes(e.speed) ? e.speed : 'fixed' });
+    }
+    effects.sort((a, b) => a.n - b.n);
+    out.push({ type: MSG_SLOTS, page, effects });
+  }
+  return out;
+}
+  return { MSG_LOOK, MSG_SLOTS, SLOT_PAGE_SIZE, SLOT_PAGES, SCREEN_ID_RE, MAX_TARGET_SCREENS, lookKey, encodeLook, expandLook, isNewerSeq, chunkScreens, triggerMessage, slotPage, slotMessages };
 })();
 // ── patch.js ──
 __m["patch.js"] = (function () {
@@ -8337,6 +8570,7 @@ class GatewayEngine {
     this._index = new Map();
     this._pendingTriggers = [];
     this._timer = null;
+    this.slots = null;
     this.patch = new Patch();
     if (o.patch) this.setPatch(o.patch);
   }
@@ -8352,7 +8586,7 @@ class GatewayEngine {
         && prev.entry.address === e.address && prev.entry.personality === e.personality;
       if (same) { prev.entry = e; this._screens.set(id, prev); continue; }
       const st = {
-        id, entry: e, decoder: new FixtureDecoder(e.personality),
+        id, entry: e, decoder: new FixtureDecoder(e.personality, this.slots),
         look: null, lookKey: null, live: false, dirty: false, lastSentAt: -Infinity, overlay: null,
       };
       if (prev && prev.live) st.overlay = prev.overlay;
@@ -8374,6 +8608,21 @@ class GatewayEngine {
     this.patch = next;
     this._rebuildIndex();
     this._flush(t);
+  }
+
+  setSlots(table) {
+    const toMap = (v) => (v == null ? null : v instanceof Map ? new Map(v)
+      : new Map(Symbol.iterator in Object(v) ? v : Object.entries(v).map(([k, x]) => [Number(k), x])));
+    this.slots = table ? { effects: toMap(table.effects), media: toMap(table.media) } : null;
+    for (const st of this._screens.values()) {
+      st.decoder.slots = this.slots;
+      const e = st.entry;
+      if (e.address + footprint(e.personality) - 1 > 512) continue;
+      const u = (e.protocol === 'sacn' ? this.sacn : this.artnet).getUniverse(e.universe);
+      if (u && u.data) this._decodeScreen(st, u.data);
+    }
+    this._dispatchTriggers();
+    this._flush(this.now());
   }
 
   setTriggerEntries(entries) {
@@ -10342,6 +10591,12 @@ const MSG_ROUTES = {
       && (m.look = SRDMX.expandLook(m.look)) !== null,
     handle: (m) => screenApplyDmxLook(m),
   },
+  // Emplacements DMX : réglages figés des effets enregistrés, par pages de 32 n° (36-dmx-screen.js, docs/DMX.md § 7)
+  'dmx:slots': {
+    roles: ['screen'],
+    validate: (m) => SRP.validate({ type: 'dmx:slots', page: m.page, effects: m.effects }),
+    handle: (m) => screenDmxSlots(m),
+  },
   'screen:identify':   { roles: ['screen'], validate: () => true, handle: () => screenIdentify() },
   // Clé par écran et retrait (29-revoke.js) ; le canal chiffré a déjà vérifié l'adresse (cet écran)
   'key:offer': {
@@ -11353,7 +11608,7 @@ const SCR_SESSIONS_MAX = 8;
 const SCR_MAX = 64;           // = LIMITS.targetScreens (packages/protocol/schema.js)
 const SCR_GROUPS_MAX = 16;    // = LIMITS.screenGroups
 const SCR_NAME_MAX = 40;      // = LIMITS.screenNameChars
-const SCR_GLOBAL_TYPES = ['hello', 'media:order', 'media:evict'];
+const SCR_GLOBAL_TYPES = ['hello', 'media:order', 'media:evict', 'dmx:slots'];
 // Ordres qui modifient l'état attendu d'un écran
 const SCR_TRACKED = new Set(['color', 'effect', 'strobe', 'blackout', 'screen:brightness', 'media:nav',
   'media:endmode', 'media:show', 'media-stop', 'media-img-start', 'media:evict', 'call:start', 'call:end', 'dmx:look', 'chat:open', 'chat:close']);
@@ -13216,6 +13471,12 @@ function toggleHex() {}
 //   • Sans aucun dmx:look pendant 3 s (le maintien arrive chaque seconde) :
 //     même comportement qu'une perte de signal.
 //   • Dès que des looks « live » reviennent, la console reprend la main.
+// Effet enregistré (Étendu 18) : look.effect = { slot, intensity, speed? } ;
+// ses réglages figés viennent de la table « dmx:slots » envoyée par la
+// télécommande (pages de 32 n°, gardée ici pour fonctionner hors ligne).
+// Intensité = intensité enregistrée × Dimmer ; speed présent (« Canal
+// Vitesse ») : remplace la vitesse enregistrée. N° absent de la table : effet
+// arrêté (la passerelle n'appelle jamais un n° libre).
 // seq (16 bits) : un look plus ancien que le dernier appliqué est ignoré, sauf
 // après 3 s de silence (passerelle redémarrée, compteur reparti de zéro).
 const DMX_HOLD_MS = 3000;
@@ -13227,7 +13488,37 @@ const DMX_OVERRIDDEN = ['color', 'strobe', 'effect', 'blackout', 'media:show', '
 // suivant de la console est alors réappliqué entièrement.
 const _dmxScr = { live: false, lastSeq: null, lastAt: -Infinity, look: null, applied: {}, wantMedia: null };
 
+const DMX_SLOTS_LS_KEY = 'setremote-dmx-slots-v1'; // { v: 1, list: [{ n, effect, params, speed }] }
+let _dmxSlots = null; // n° → { effect, params, speed } (chargé à la première utilisation)
+
 function _dmxNow() { return Date.now(); }
+
+function _dmxSlotTable() {
+  if (_dmxSlots) return _dmxSlots;
+  _dmxSlots = new Map();
+  let o = null;
+  try { o = JSON.parse(_lsGet(DMX_SLOTS_LS_KEY)); } catch (_) { o = null; }
+  const list = o && Array.isArray(o.list) ? o.list : [];
+  // Revalidé comme à la réception (stockage local modifiable)
+  for (let p = 0; p < SRDMX.SLOT_PAGES; p++) {
+    const effects = list.filter((e) => e && SRDMX.slotPage(e.n) === p);
+    if (effects.length && SRP.validate({ type: 'dmx:slots', page: p, effects })) for (const e of effects) _dmxSlots.set(e.n, { effect: e.effect, params: e.params, speed: e.speed });
+  }
+  return _dmxSlots;
+}
+
+// Page de la table reçue : remplace ses 32 n°
+function screenDmxSlots(m) {
+  const t = _dmxSlotTable();
+  const lo = m.page * SRDMX.SLOT_PAGE_SIZE + 1, hi = lo + SRDMX.SLOT_PAGE_SIZE - 1;
+  for (const n of [...t.keys()]) if (n >= lo && n <= hi) t.delete(n);
+  for (const e of m.effects) t.set(e.n, { effect: e.effect, params: e.params, speed: e.speed });
+  const list = [...t.entries()].sort((a, b) => a[0] - b[0]).map(([n, e]) => ({ n, effect: e.effect, params: e.params, speed: e.speed }));
+  _lsSet(DMX_SLOTS_LS_KEY, JSON.stringify({ v: 1, list }));
+  // Effet enregistré en cours, changé : réappliqué
+  const fx = _dmxScr.look && _dmxScr.look.effect;
+  if (screenDmxLive() && fx && fx.slot >= lo && fx.slot <= hi) { _dmxScr.applied.effect = null; _dmxApplyLook(_dmxScr.look); }
+}
 
 // La console a-t-elle la priorité sur cet écran ?
 function screenDmxLive() {
@@ -13268,10 +13559,16 @@ function _dmxApplyLook(look) {
   if (sc && !screenStrobeTimer) { sc.style.transition = 'background-color .05s'; sc.style.backgroundColor = look.color; }
   // Effet : sa propre palette, intensité = Dimmer de la console (0 = noir)
   const fx = look.effect && look.effect.intensity > 0 ? look.effect : null;
-  const fxKey = fx ? fx.name + '/' + fx.speed + '/' + fx.intensity : '';
+  const fxKey = !fx ? '' : fx.slot ? 'n' + fx.slot + '/' + (fx.speed === undefined ? '' : fx.speed) + '/' + fx.intensity : fx.name + '/' + fx.speed + '/' + fx.intensity;
   if (a.effect !== fxKey) {
     a.effect = fxKey;
-    if (fx) receiveEffect({ active: true, name: fx.name, params: { speed: fx.speed, intensity: fx.intensity, chaos: 0, drift: 0 } });
+    const saved = fx && fx.slot ? _dmxSlotTable().get(fx.slot) : null;
+    if (saved) {
+      const params = Object.assign({}, saved.params);
+      params.intensity = Math.round((typeof saved.params.intensity === 'number' ? saved.params.intensity : 100) * fx.intensity / 100);
+      if (fx.speed !== undefined) params.speed = fx.speed;
+      receiveEffect({ active: true, name: saved.effect, params });
+    } else if (fx && !fx.slot) receiveEffect({ active: true, name: fx.name, params: { speed: fx.speed, intensity: fx.intensity, chaos: 0, drift: 0 } });
     else if (_screenEffect) stopScreenEffect();
   }
   // Strobe : relancé seulement si sa fréquence ou sa durée change (sinon le
@@ -13372,7 +13669,7 @@ function screenIdentify() {
 // confirmation ; le retrait lui-même : 29-revoke.js.
 // Modèle (registre, cible, état de chaque écran) : 28-screens.js.
 let _svOpen = false;
-let _sheet = null;           // feuille ouverte : { kind: 'target' | 'rename' | 'screenGroups' | 'group' | 'chatName' | 'chatMenu' | 'chatThread' | 'seqName' | 'seqMenu' | 'seq…' | 'install' | 'callers' | 'callerMenu' | 'callerName' | 'callName' | 'callMenu' | 'callAll' | 'callDmx', … }
+let _sheet = null;           // feuille ouverte : { kind: 'target' | 'rename' | 'screenGroups' | 'group' | 'chatName' | 'chatMenu' | 'chatThread' | 'seqName' | 'seqMenu' | 'seq…' | 'install' | 'callers' | 'callerMenu' | 'callerName' | 'callName' | 'callMenu' | 'callAll' | 'callDmx' | 'fxsSave' | 'fxsList' | 'fxsMenu' | 'fxsRename' | 'mdxAssign', … }
 const _uiHtml = new Map();   // dernier HTML posé par conteneur (pas de re-rendu inutile pendant un geste)
 
 function _setHtml(el, html) {
@@ -13473,6 +13770,11 @@ function renderSheet(focus) {
     const c = projectSheetContent(s);
     if (!c) { closeSheet(); return; }
     t = c.title; h = c.html; form = c.form;
+  } else if (s.kind.startsWith('fxs') || s.kind === 'mdxAssign') {
+    // Emplacements DMX (maquette « Emplacements DMX », 65-dmx-slots-ui.js) : effets enregistrés, n° DMX des médias
+    const c = s.kind === 'mdxAssign' ? mediaDmxSheetContent(s) : dmxSlotsSheetContent(s);
+    if (!c) { closeSheet(); return; }
+    t = c.title; h = c.html; form = c.form;
   } else if (s.kind === 'install') {
     // Installer l'application (maquettes 35, 90-pwa.js)
     const c = pwaSheetContent();
@@ -13570,6 +13872,7 @@ function sheetSave() {
   if (s.kind === 'callerName') { callerSheetSave(s, inp.value); return; } // 79-callers.js
   if (s.kind === 'callName') { callListSheetSave(s, inp.value); return; } // 82-call-list.js
   if (s.kind === 'prjName' || s.kind === 'prjNew') { projectSheetSave(s, inp.value); return; } // 74-project-ui.js
+  if (s.kind === 'fxsSave' || s.kind === 'fxsRename') { dmxSlotsSheetSave(s, inp.value); return; } // 65-dmx-slots-ui.js
   if (s.kind === 'rename') scrRenameScreen(s.id, inp.value);
   else if (s.kind === 'group') {
     const members = [...s.members].filter(scrKnown);
@@ -14423,6 +14726,7 @@ function selectEffect(name, acked) {
   }
   updateStatusRings();
   scheduleEffectSend();
+  renderFxSlotsPanel(); // « Enregistrer pour le DMX » : effet réglé
 }
 
 function onEffectParamChange() {
@@ -14705,6 +15009,7 @@ function stopAllEffects() {
   sendMsg({ type:'effect', name:null, active:false });
   refreshPreviewFx(); // aperçu : retour à la couleur de base
   updateStatusRings();
+  renderFxSlotsPanel(); // « Enregistrer pour le DMX » : plus d'effet réglé
 }
 
 // ══════════════════════════ EFFECTS TAB — RÉCEPTEUR (screen) ══════════════════════════
@@ -15375,6 +15680,294 @@ function renderColorMemories(){
   });
 }
 
+// ══════════════════════════ EMPLACEMENTS DMX (télécommande) ══════════════════════════
+// Maquette « Emplacements DMX » (pools d'effets et de médias appelés par la
+// console, docs/DMX.md § 2 « Étendu 18 » et § 7).
+//
+// Effets enregistrés : « Enregistrer pour le DMX » fige l'effet réglé (effet,
+// direction, tous ses paramètres) dans un emplacement numéroté 1 à 255 :
+// COPIE figée, une retouche de l'effet ou d'une mémoire ne change pas un cue.
+// Vitesse figée par défaut ; « Canal Vitesse » par emplacement : le canal 11
+// reprend la main. La console l'appelle par le canal 17 de l'Étendu 18
+// (valeur = n°). Le n° est stable : supprimer le 16 ne décale jamais le 17.
+//   localStorage FX_SLOTS_KEY : { v: 1, list: [{ n, name, effect, params, speed }] }
+//
+// Médias : chaque média du pool porte un n° DMX (1 à 255, ou aucun),
+// INDÉPENDANT de l'ordre du pool. Un média ajouté prend le n° qu'avait un
+// média de même nom et de même type (le pool ne vit qu'en mémoire : un
+// rechargement le vide), sinon le premier n° libre — pour un pool neuf, c'est
+// sa position, comme avant. Table persistée (n° → nom, type) :
+//   localStorage DMX_MEDIA_KEY : { v: 1, list: [{ n, name, kind }] }
+// Un n° de la table sans média dans le pool reste réservé (« absent ») tant
+// qu'on ne le libère pas.
+//
+// Synchronisation :
+//   • passerelle (86-dmx-gateway.js) : engine.setSlots({ effects, media }),
+//     n° de média → position dans le pool ; un n° libre ne change rien ;
+//   • écrans : 'dmx:slots' (packages/dmx slotMessages), la page de 32 n°
+//     d'un emplacement modifié envoyée à tous, et les pages non vides à un
+//     écran qui revient (sendPoolOrder → 24-resync.js, 93-offline.js). Une
+//     page périmée sur un écran est sans risque : la passerelle n'appelle
+//     jamais un n° libre.
+const FX_SLOTS_KEY = 'setremote-fx-slots-v1';
+const DMX_MEDIA_KEY = 'setremote-dmx-media-v1';
+const FX_SLOT_MAX = 255;          // = SRDMX.SAVED_EFFECT_ITEMS (canal 17)
+const MEDIA_DMX_MAX = 255;        // = SRDMX.MEDIA_NUMBERS (canal 18)
+const MEDIA_DMX_E16 = 25;         // n° joignables par le canal 12 (Étendu 16 et 18)
+const FX_SLOT_NAME_MAX = 40;
+const FX_SLOT_SPEEDS = ['fixed', 'channel'];
+// Paramètres d'un effet (schéma EFFECT_PARAMS du paquet protocole)
+const _FXS_PARAM_KEYS = ['speed', 'intensity', 'chaos', 'drift', 'count', 'dir', 'shape', 'mode', 'invert', 'width', 'wing', 'rot', 'lead', 'smooth', 'fade', 'color1', 'color2', 'blocks'];
+const _FXS_ENUMS = { dir: ['h', 'v', 'd', 'out', 'in'], shape: ['band', 'circle', 'diamond'], mode: ['loop', 'bounce'] };
+
+let fxSlots = [];                 // [{ n, name, effect, params, speed }] triés par n°
+let dmxMediaTable = new Map();    // n° → { name, kind }
+
+const _fxsLine = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+
+// ── Validation (stockage local, projet .rem) ──
+function fxSlotParams(name, p) {
+  const src = p && typeof p === 'object' && !Array.isArray(p) ? p : {};
+  const m = clampOutgoing({ type: 'effect', params: JSON.parse(JSON.stringify(src)) }); // bornes du protocole (22-protocol.js)
+  const out = {};
+  for (const k of _FXS_PARAM_KEYS) {
+    const v = m.params[k];
+    if (v === undefined) continue;
+    if (_FXS_ENUMS[k]) { if (_FXS_ENUMS[k].includes(v)) out[k] = v; }
+    else if (k === 'invert') { if (typeof v === 'boolean') out[k] = v; }
+    else if (k === 'color1' || k === 'color2') { if (_P.hex(v)) out[k] = v.toLowerCase(); }
+    else if (k === 'blocks') { if (Array.isArray(v) && v.length) out[k] = v.map((x) => x.toLowerCase()); }
+    else if (typeof v === 'number' && Number.isFinite(v)) out[k] = v;
+  }
+  return out;
+}
+function fxSlotSanitize(e) {
+  if (!e || typeof e !== 'object' || !Number.isInteger(e.n) || e.n < 1 || e.n > FX_SLOT_MAX) return null;
+  if (typeof e.effect !== 'string' || !Object.prototype.hasOwnProperty.call(EFFECT_CONFIG, e.effect)) return null;
+  return {
+    n: e.n, name: _fxsLine(e.name, FX_SLOT_NAME_MAX) || EFFECT_CONFIG[e.effect].name,
+    effect: e.effect, params: fxSlotParams(e.effect, e.params), speed: FX_SLOT_SPEEDS.includes(e.speed) ? e.speed : 'fixed',
+  };
+}
+function fxSlotsSanitize(list) {
+  const seen = new Set(), out = [];
+  for (const e of Array.isArray(list) ? list : []) {
+    const s = fxSlotSanitize(e);
+    if (!s || seen.has(s.n)) continue;
+    seen.add(s.n); out.push(s);
+  }
+  return out.sort((a, b) => a.n - b.n);
+}
+function dmxMediaSanitize(list) {
+  const t = new Map();
+  for (const e of Array.isArray(list) ? list : []) {
+    if (!e || !Number.isInteger(e.n) || e.n < 1 || e.n > MEDIA_DMX_MAX || t.has(e.n)) continue;
+    const name = _fxsLine(e.name, 120);
+    if (!name) continue;
+    t.set(e.n, { name, kind: e.kind === 'vid' ? 'vid' : 'img' });
+  }
+  return t;
+}
+
+// ── Persistance ──
+function loadDmxSlots() {
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(FX_SLOTS_KEY)); } catch (_) { o = null; }
+  fxSlots = fxSlotsSanitize(o && o.list);
+  try { o = JSON.parse(localStorage.getItem(DMX_MEDIA_KEY)); } catch (_) { o = null; }
+  dmxMediaTable = dmxMediaSanitize(o && o.list);
+}
+function _fxSlotsPersist() {
+  try { localStorage.setItem(FX_SLOTS_KEY, JSON.stringify({ v: 1, list: fxSlots })); } catch (_) {}
+}
+function _dmxMediaPersist() {
+  const list = [...dmxMediaTable.entries()].sort((a, b) => a[0] - b[0]).map(([n, e]) => ({ n, name: e.name, kind: e.kind }));
+  try { localStorage.setItem(DMX_MEDIA_KEY, JSON.stringify({ v: 1, list })); } catch (_) {}
+}
+
+// ══════════ Effets enregistrés ══════════
+function fxSlotGet(n) { return fxSlots.find((s) => s.n === n) || null; }
+function fxSlotFirstFree() {
+  for (let n = 1; n <= FX_SLOT_MAX; n++) if (!fxSlotGet(n)) return n;
+  return 0;
+}
+// Effet réglé en ce moment (onglet Effets) : copie de ses réglages
+function fxSlotCurrent() {
+  if (!activeScreenEffect || !EFFECT_CONFIG[activeScreenEffect]) return null;
+  return { effect: activeScreenEffect, params: fxSlotParams(activeScreenEffect, buildEffectParams()) };
+}
+// Enregistre l'effet réglé en n° n (nouveau ou remplacé) ; name vide : nom de l'effet
+function fxSlotSave(n, name, speed) {
+  const cur = fxSlotCurrent();
+  if (!cur || !Number.isInteger(n) || n < 1 || n > FX_SLOT_MAX) return null;
+  const old = fxSlotGet(n);
+  const s = fxSlotSanitize({ n, name: name == null && old ? old.name : name, effect: cur.effect, params: cur.params, speed: speed || (old ? old.speed : 'fixed') });
+  fxSlots = fxSlots.filter((x) => x.n !== n).concat([s]).sort((a, b) => a.n - b.n);
+  _fxSlotsPersist();
+  dmxSlotsChanged([n]);
+  return s;
+}
+function fxSlotRename(n, name) {
+  const s = fxSlotGet(n);
+  if (!s) return false;
+  s.name = _fxsLine(name, FX_SLOT_NAME_MAX) || EFFECT_CONFIG[s.effect].name;
+  _fxSlotsPersist();
+  dmxSlotsChanged([]); // le nom ne part pas aux écrans
+  return true;
+}
+function fxSlotSetSpeed(n, speed) {
+  const s = fxSlotGet(n);
+  if (!s || !FX_SLOT_SPEEDS.includes(speed)) return false;
+  s.speed = speed;
+  _fxSlotsPersist();
+  dmxSlotsChanged([n]);
+  return true;
+}
+function fxSlotDelete(n) {
+  if (!fxSlotGet(n)) return false;
+  fxSlots = fxSlots.filter((s) => s.n !== n);
+  _fxSlotsPersist();
+  dmxSlotsChanged([n]);
+  return true;
+}
+// Remplace tous les emplacements (import de projet)
+function fxSlotsReplaceAll(list) {
+  fxSlots = fxSlotsSanitize(list);
+  _fxSlotsPersist();
+}
+// ▶ Tester : rejoue l'emplacement sur la cible, comme un rappel de mémoire
+function fxSlotTest(n, acked) {
+  const s = fxSlotGet(n);
+  if (!s) return;
+  if (!acked && activeScreenEffect !== s.effect && needsFlashWarning('effect', s.effect)) {
+    openFlashWarning(() => fxSlotTest(n, true));
+    return;
+  }
+  if (activeScreenEffect !== s.effect) { activeScreenEffect = null; selectEffect(s.effect, true); }
+  loadEffectParamsToUI(s.effect, s.params, s.params.dir);
+}
+// Effet à flashs rapides (récapitulatif « Flashs ») : même liste que l'avertissement de la télécommande
+function fxSlotFlashes(s) { return FLASH_RISK.effect.includes(s.effect); }
+
+// ══════════ N° DMX des médias ══════════
+function mediaDmxUsed() { return new Set(_mediaPool.map((m) => m.dmx).filter(Number.isInteger)); }
+function mediaByDmx(n) { return _mediaPool.find((m) => m.dmx === n) || null; }
+// Premier n° ni pris par un média du pool, ni réservé par la table
+function mediaDmxFirstFree() {
+  const used = mediaDmxUsed();
+  for (let n = 1; n <= MEDIA_DMX_MAX; n++) if (!used.has(n) && !dmxMediaTable.has(n)) return n;
+  return 0;
+}
+// Média ajouté au pool : n° de la table (même nom et même type) ou premier n° libre
+function mediaDmxOnAdd(item) {
+  const used = mediaDmxUsed();
+  let n = 0;
+  for (const [k, e] of [...dmxMediaTable.entries()].sort((a, b) => a[0] - b[0])) {
+    if (!used.has(k) && e.name === _fxsLine(item.name, 120) && e.kind === item.kind) { n = k; break; }
+  }
+  if (!n) n = mediaDmxFirstFree();
+  item.dmx = n || null;
+  if (n) { dmxMediaTable.set(n, { name: _fxsLine(item.name, 120) || 'media', kind: item.kind === 'vid' ? 'vid' : 'img' }); _dmxMediaPersist(); }
+}
+// Assigne le n° n au média id ; n pris par un autre média du pool : les deux échangent
+function mediaDmxSet(id, n) {
+  const it = _mediaPool.find((m) => m.id === id);
+  if (!it || !Number.isInteger(n) || n < 1 || n > MEDIA_DMX_MAX || it.dmx === n) return false;
+  const other = mediaByDmx(n), old = Number.isInteger(it.dmx) ? it.dmx : null;
+  if (old) dmxMediaTable.delete(old);
+  if (other) {
+    other.dmx = old;
+    if (old) dmxMediaTable.set(old, { name: _fxsLine(other.name, 120) || 'media', kind: other.kind });
+  }
+  it.dmx = n;
+  dmxMediaTable.set(n, { name: _fxsLine(it.name, 120) || 'media', kind: it.kind });
+  _dmxMediaPersist();
+  mediaDmxChanged();
+  return true;
+}
+// Libère un n° : celui d'un média du pool, ou une réservation sans média
+function mediaDmxFree(n) {
+  if (!dmxMediaTable.has(n) && !mediaByDmx(n)) return false;
+  const it = mediaByDmx(n);
+  if (it) it.dmx = null;
+  dmxMediaTable.delete(n);
+  _dmxMediaPersist();
+  mediaDmxChanged();
+  return true;
+}
+// Média retiré du pool par l'utilisateur : son n° est libéré
+function mediaDmxOnRemove(item) {
+  if (item && Number.isInteger(item.dmx)) { dmxMediaTable.delete(item.dmx); _dmxMediaPersist(); }
+}
+// Migration : un pool sans n° (ancien projet .rem) reçoit sa position actuelle
+function mediaDmxMigrate(items) {
+  items.forEach((it, i) => { if (!Number.isInteger(it.dmx) && i < MEDIA_DMX_MAX) it.dmx = i + 1; });
+}
+// N° n pris par item (import de projet) : remplace une réservation
+function mediaDmxTake(item, n) {
+  item.dmx = n;
+  dmxMediaTable.set(n, { name: _fxsLine(item.name, 120) || 'media', kind: item.kind === 'vid' ? 'vid' : 'img' });
+  _dmxMediaPersist();
+}
+// Après un changement de table (import de projet) : un média du pool garde son
+// n° s'il ne contredit pas la table, un média sans n° reprend celui de son nom
+function mediaDmxRelink() {
+  for (const it of _mediaPool) {
+    if (!Number.isInteger(it.dmx)) continue;
+    const t = dmxMediaTable.get(it.dmx), name = _fxsLine(it.name, 120) || 'media';
+    if (t && (t.name !== name || t.kind !== it.kind)) it.dmx = null;
+    else dmxMediaTable.set(it.dmx, { name, kind: it.kind === 'vid' ? 'vid' : 'img' });
+  }
+  const used = mediaDmxUsed();
+  for (const it of _mediaPool) {
+    if (Number.isInteger(it.dmx)) continue;
+    for (const [n, t] of [...dmxMediaTable.entries()].sort((a, b) => a[0] - b[0])) {
+      if (!used.has(n) && t.name === _fxsLine(it.name, 120) && t.kind === it.kind) { it.dmx = n; used.add(n); break; }
+    }
+  }
+  _dmxMediaPersist();
+  mediaDmxChanged();
+}
+// Table entière (import de projet) : réservations comprises
+function dmxMediaReplaceAll(list) {
+  dmxMediaTable = dmxMediaSanitize(list);
+  _dmxMediaPersist();
+}
+function mediaDmxChanged() {
+  dmxSlotsChanged(null);
+  if (typeof renderPool === 'function') renderPool();
+}
+
+// ══════════ Synchronisation : passerelle et écrans ══════════
+// Table pour packages/dmx : effets (n° → effet, vitesse) et médias (n° → position)
+function dmxSlotTable() {
+  const effects = new Map(fxSlots.map((s) => [s.n, { name: s.effect, speed: s.speed }]));
+  const media = new Map();
+  _mediaPool.forEach((m, i) => { if (Number.isInteger(m.dmx)) media.set(m.dmx, i + 1); });
+  return { effects, media };
+}
+function _fxSlotsMessages(pages) {
+  return SRDMX.slotMessages(fxSlots.map((s) => ({ n: s.n, effect: s.effect, params: s.params, speed: s.speed })), pages);
+}
+// ns : n° modifiés (leurs pages partent aux écrans) ; 'all' : les 8 pages ;
+// null : médias seulement (rien pour les écrans)
+function dmxSlotsChanged(ns) {
+  if (typeof gwSyncSlots === 'function') gwSyncSlots();
+  if (Array.isArray(ns) || ns === 'all') {
+    if (mode === 'remote') {
+      const pages = ns === 'all' ? undefined : [...new Set(ns.map(SRDMX.slotPage))];
+      for (const m of _fxSlotsMessages(pages)) sendMsg(m);
+    }
+    if (typeof renderDmxSlotsUi === 'function') renderDmxSlotsUi();
+  }
+}
+// Écrans qui (re)viennent (target), ou tous : pages non vides
+function sendDmxSlots(target) {
+  if (mode !== 'remote' || !fxSlots.length) return;
+  for (const m of _fxSlotsMessages()) {
+    if (m.effects.length) sendMsg(Object.assign(m, target ? { target } : {}));
+  }
+}
 // ══════════════════════════ QR D'APPAIRAGE ══════════════════════════
 // QR généré localement (vendor/qrcode-generator, MIT) : le lien d'appairage
 // contient le secret de session dans son fragment, il ne quitte jamais
@@ -15428,6 +16021,309 @@ function hexToRgb(hex){return{r:parseInt(hex.slice(1,3),16),g:parseInt(hex.slice
 
 
 
+// ══════════════════════════ EMPLACEMENTS DMX — INTERFACE (télécommande) ══════════════════════════
+// Maquette « Emplacements DMX » (sections 1 et 2), données : 63-dmx-slots.js.
+//   Onglet Effets, panneau « Emplacements DMX » : n° utilisés, « Enregistrer
+//     pour le DMX » (feuille fxsSave : nom, vitesse Figée | Canal 11, n°,
+//     premier libre présélectionné, un n° pris = remplacer), « Voir la liste »
+//     (feuille fxsList : ▶ tester, puis fxsMenu : renommer, remplacer par
+//     l'effet réglé, vitesse, supprimer avec confirmation ; libres visibles).
+//   Onglet Média : n° DMX sur chaque tuile (pointillés « – » : sans n°), vue
+//     « Emplacements DMX » (n° 1 à 25 au moins, libres et réservés visibles,
+//     libérer), feuille mdxAssign : assigner, échanger, libérer.
+// Feuilles : système commun de 39-screens-ui.js (renderSheet, sheetSave).
+const FXS_GRID_MIN = 12;          // n° proposés dans la feuille d'enregistrement (+ champ « Autre n° »)
+const FXS_FREE_ROWS = 3;          // emplacements libres montrés dans la liste
+let _mdxView = 'pool';            // onglet Média : 'pool' | 'slots'
+let _dmxSheetRendering = false;   // champ « Autre n° » : son change au blur ne relance pas un rendu en cours
+
+// Rendu de la feuille ; le champ remplacé perd le focus (change au blur) : ignoré pendant le rendu
+function _dmxSheetRender(focus) {
+  if (_dmxSheetRendering) return;
+  _dmxSheetRendering = true;
+  try { renderSheet(focus); } finally { _dmxSheetRendering = false; }
+}
+
+const _fxsNum = (v, d) => String(Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).replace('.', ',');
+// « Feu · vitesse 3,0 · 100 % »
+function fxSlotSummary(effect, params) {
+  const cfg = EFFECT_CONFIG[effect] || {};
+  const p = params || {};
+  const parts = [cfg.name || effect];
+  if (typeof p.speed === 'number') parts.push('vitesse ' + _fxsNum(p.speed, cfg.step >= 1 ? 0 : 1));
+  if (typeof p.intensity === 'number') parts.push(p.intensity + ' %');
+  return parts.join(' · ');
+}
+const _fxsSpeedTag = (speed) => (speed === 'channel' ? 'Vitesse canal 11' : 'Vitesse figée');
+
+// ══════════ Onglet Effets : panneau ══════════
+function renderDmxSlotsUi() {
+  renderFxSlotsPanel();
+  renderMediaDmxSlots();
+  if (_sheet && (_sheet.kind === 'fxsList' || _sheet.kind === 'fxsMenu')) renderSheet();
+}
+function renderFxSlotsPanel() {
+  const cnt = document.getElementById('fxSlotsCount');
+  if (!cnt) return;
+  cnt.textContent = fxSlots.length + ' / ' + FX_SLOT_MAX;
+  const free = fxSlotFirstFree();
+  document.getElementById('fxSlotsStrip').innerHTML = fxSlots.map((s) => '<span class="fxs-n">' + s.n + '</span>').join('')
+    + (free ? '<span class="fxs-n free">' + free + '</span>' : '');
+  const btn = document.getElementById('fxSlotSaveBtn');
+  if (btn) btn.disabled = !fxSlotCurrent();
+}
+
+// ── Feuille « Enregistrer pour le DMX » ──
+function openFxSlotSave(n) {
+  const cur = fxSlotCurrent();
+  if (!cur) { renderFxSlotsPanel(); return; }
+  const pick = Number.isInteger(n) ? n : (fxSlotFirstFree() || 1);
+  const old = fxSlotGet(pick);
+  _sheet = { kind: 'fxsSave', n: pick, speed: old ? old.speed : 'fixed', name: old && Number.isInteger(n) ? old.name : _fxsDefaultName(cur.effect), err: '' };
+  renderSheet(true);
+}
+function _fxsDefaultName(effect) {
+  const base = EFFECT_CONFIG[effect].name, names = new Set(fxSlots.map((s) => s.name.toLowerCase()));
+  if (!names.has(base.toLowerCase())) return base;
+  for (let i = 2; i < 1000; i++) if (!names.has((base + ' ' + i).toLowerCase())) return base + ' ' + i;
+  return base;
+}
+function fxsPick(n) {
+  const s = _sheet;
+  if (!s || s.kind !== 'fxsSave') return;
+  s.n = n; s.err = '';
+  const old = fxSlotGet(n);
+  if (old) s.speed = old.speed;
+  _dmxSheetRender();
+}
+function fxsPickOther(v) {
+  if (_dmxSheetRendering) return;
+  const s = _sheet;
+  if (!s || s.kind !== 'fxsSave') return;
+  const n = /^\s*\d{1,3}\s*$/.test(v) ? parseInt(v, 10) : NaN;
+  if (!Number.isInteger(n) || n < 1 || n > FX_SLOT_MAX) { s.err = 'N° de 1 à ' + FX_SLOT_MAX; _dmxSheetRender(); return; }
+  fxsPick(n);
+}
+function fxsSpeed(sp) {
+  const s = _sheet;
+  if (!s || (s.kind !== 'fxsSave' && s.kind !== 'fxsMenu')) return;
+  if (s.kind === 'fxsMenu') { fxSlotSetSpeed(s.n, sp); return; }
+  s.speed = sp;
+  renderSheet();
+}
+function _fxsSpeedSeg(cur) {
+  const b = (k, label) => '<button type="button" class="chip' + (cur === k ? ' active' : '') + '" role="radio" aria-checked="' + (cur === k) + '" id="fxsSpeed-' + k + '" onclick="fxsSpeed(\'' + k + '\')">' + label + '</button>';
+  return '<div class="chips-wrap seg" role="radiogroup" aria-label="Vitesse">' + b('fixed', 'Figée') + b('channel', 'Canal 11') + '</div>';
+}
+
+// ── Contenu des feuilles : { title, html, form } ; null : emplacement disparu ──
+function dmxSlotsSheetContent(s) {
+  const close = '<div class="sr-actions"><button type="button" class="sr-cancel" onclick="closeSheet()">Fermer</button></div>';
+  if (s.kind === 'fxsSave') {
+    const cur = fxSlotCurrent();
+    if (!cur) return null;
+    const old = fxSlotGet(s.n);
+    const maxUsed = fxSlots.length ? fxSlots[fxSlots.length - 1].n : 0;
+    const top = Math.min(FX_SLOT_MAX, Math.max(FXS_GRID_MIN, Math.ceil((Math.max(maxUsed, s.n) + 1) / 6) * 6));
+    let chips = '';
+    for (let n = 1; n <= top; n++) {
+      const t = fxSlotGet(n), on = n === s.n;
+      chips += '<button type="button" class="fxs-cp' + (on ? ' on' : t ? ' taken' : '') + '" id="fxsCp-' + n + '" aria-pressed="' + on + '" onclick="fxsPick(' + n + ')"><b>' + n + '</b><small>'
+        + (on ? 'choisi' : t ? 'pris' : 'libre') + '</small></button>';
+    }
+    return {
+      title: 'Enregistrer pour le DMX', form: true,
+      html: '<form class="sr-form fxs-form" onsubmit="event.preventDefault();sheetSave()">'
+        + '<div class="fxs-cur"><span class="fxs-cur-t">' + escapeHtml(EFFECT_CONFIG[cur.effect].name) + '</span><span class="fxs-cur-s">' + escapeHtml(fxSlotSummary(cur.effect, cur.params)) + '</span></div>'
+        + '<label class="sr-sublabel" for="srName">Nom</label>'
+        + '<input type="text" id="srName" class="text-input sr-input" maxlength="' + FX_SLOT_NAME_MAX + '" autocomplete="off" placeholder="' + escapeHtml(EFFECT_CONFIG[cur.effect].name) + '" value="' + escapeHtml(s.name || '') + '" oninput="_sheet.name=this.value">'
+        + '<div class="sr-sublabel">Vitesse</div>' + _fxsSpeedSeg(s.speed)
+        + '<div class="sr-sublabel">Emplacement</div>'
+        + '<div class="fxs-chips">' + chips + '</div>'
+        + '<label class="fxs-other">Autre n°<input type="text" inputmode="numeric" id="fxsOther" class="text-input" maxlength="3" autocomplete="off" value="' + (s.n > top ? s.n : '') + '" onchange="fxsPickOther(this.value)"></label>'
+        + (s.err ? '<p class="fxs-err" role="alert">' + escapeHtml(s.err) + '</p>' : '')
+        + '<div class="fxs-res"><b>Canal 17 = ' + s.n + '</b>' + (old ? '<span class="fxs-warn">' + icon('triangle-alert', 'ic-sm') + ' Remplace « ' + escapeHtml(old.name) + ' »</span>' : '') + '</div>'
+        + '<div class="sr-actions"><button type="button" class="sr-cancel" onclick="closeSheet()">Annuler</button>'
+        + '<button type="submit" class="sr-ok" id="fxsSaveOk">' + (old ? 'Remplacer le n° ' : 'Enregistrer en n° ') + s.n + '</button></div></form>',
+    };
+  }
+  if (s.kind === 'fxsList') {
+    const rows = fxSlots.map((x) => '<div class="fxs-row" id="fxsRow-' + x.n + '">'
+      + '<button type="button" class="fxs-row-main" onclick="openFxSlotMenu(' + x.n + ')">'
+      + '<span class="fxs-badge">' + x.n + '</span><span class="fxs-row-txt"><span class="fxs-row-name">' + escapeHtml(x.name) + '</span>'
+      + '<span class="fxs-row-sub">' + escapeHtml(fxSlotSummary(x.effect, x.params)) + '</span>'
+      + '<span class="fxs-tags"><span class="fxs-tag mono">Canal 17 = ' + x.n + '</span><span class="fxs-tag">' + _fxsSpeedTag(x.speed) + '</span>'
+      + (fxSlotFlashes(x) ? '<span class="fxs-tag warn">' + icon('triangle-alert', 'ic-sm') + ' Flashs</span>' : '') + '</span></span></button>'
+      + '<button type="button" class="fxs-play" aria-label="Tester ' + escapeHtml(x.name) + '" onclick="fxSlotTest(' + x.n + ')">' + icon('play', 'ic-sm') + '</button></div>').join('');
+    const free = [];
+    for (let n = 1; n <= FX_SLOT_MAX && free.length < FXS_FREE_ROWS; n++) if (!fxSlotGet(n)) free.push(n);
+    const freeRows = free.map((n) => '<div class="fxs-row free"><span class="fxs-badge free">' + n + '</span><span class="fxs-row-sub">Canal 17 = ' + n + ' · libre</span></div>').join('');
+    const canSave = !!fxSlotCurrent() && free.length > 0;
+    return {
+      title: 'Emplacements DMX', form: false,
+      html: '<div class="fxs-list-head"><span><b>' + fxSlots.length + ' utilisés</b> · ' + (FX_SLOT_MAX - fxSlots.length) + ' libres</span>'
+        + '<button type="button" class="chip" id="fxsListSave" onclick="openFxSlotSave()"' + (canSave ? '' : ' disabled') + '>' + icon('plus', 'ic-sm') + ' Enregistrer</button></div>'
+        + rows + freeRows + close,
+    };
+  }
+  const x = fxSlotGet(s.n);
+  if (!x) return null;
+  if (s.kind === 'fxsMenu') {
+    const b = (cls, js, label, ico, dis) => '<button type="button" class="dc-menu-btn' + cls + '" onclick="' + js + '"' + (dis ? ' disabled' : '') + '>' + icon(ico) + escapeHtml(label) + '</button>';
+    const cur = fxSlotCurrent();
+    return {
+      title: x.n + ' · ' + x.name, form: false,
+      html: '<div class="dc-menu-meta"><span>' + escapeHtml(fxSlotSummary(x.effect, x.params)) + '</span><b>Canal 17 = ' + x.n + '</b></div>'
+        + b('', 'fxSlotTest(' + x.n + ')', 'Tester', 'play')
+        + b('', 'openFxSlotRename(' + x.n + ')', 'Renommer', 'pencil')
+        + b('', 'openFxSlotSave(' + x.n + ')', cur ? 'Remplacer par ' + EFFECT_CONFIG[cur.effect].name + ' (réglage actuel)' : 'Remplacer', 'refresh-cw', !cur)
+        + '<div class="sr-sublabel">Vitesse</div>' + _fxsSpeedSeg(x.speed)
+        + b(' danger', 'fxSlotAskDelete(' + x.n + ')', 'Supprimer', 'trash-2')
+        + '<div class="sr-actions"><button type="button" class="sr-cancel" onclick="openFxSlotsList()">Retour</button></div>',
+    };
+  }
+  if (s.kind === 'fxsRename') {
+    return {
+      title: 'Renommer le n° ' + x.n, form: true,
+      html: '<form class="sr-form" onsubmit="event.preventDefault();sheetSave()">'
+        + '<label class="sr-sublabel" for="srName">Nom</label>'
+        + '<input type="text" id="srName" class="text-input sr-input" maxlength="' + FX_SLOT_NAME_MAX + '" autocomplete="off" placeholder="' + escapeHtml(EFFECT_CONFIG[x.effect].name) + '" value="' + escapeHtml(x.name) + '">'
+        + '<div class="sr-actions"><button type="button" class="sr-cancel" onclick="openFxSlotMenu(' + x.n + ')">Annuler</button><button type="submit" class="sr-ok">Enregistrer</button></div></form>',
+    };
+  }
+  return null;
+}
+function dmxSlotsSheetSave(s, value) {
+  if (s.kind === 'fxsSave') {
+    const n = s.n;
+    if (!fxSlotSave(n, value, s.speed)) return;
+    openFxSlotsList();
+    return;
+  }
+  if (s.kind === 'fxsRename') { fxSlotRename(s.n, value); openFxSlotMenu(s.n); }
+}
+function openFxSlotsList() { _sheet = { kind: 'fxsList' }; renderSheet(); }
+function openFxSlotMenu(n) { if (fxSlotGet(n)) { _sheet = { kind: 'fxsMenu', n }; renderSheet(); } }
+function openFxSlotRename(n) { if (fxSlotGet(n)) { _sheet = { kind: 'fxsRename', n }; renderSheet(true); } }
+function fxSlotAskDelete(n) {
+  const x = fxSlotGet(n);
+  if (!x) return;
+  openAppConfirm({ title: 'Supprimer le n° ' + n + ' ?', text: '« ' + x.name + ' » · canal 17 = ' + n, ok: 'Supprimer' }, () => {
+    fxSlotDelete(n);
+    openFxSlotsList();
+  });
+}
+
+// ══════════ Onglet Média : n° DMX ══════════
+const _mdxRange = (n) => (n <= MEDIA_DMX_E16 ? 'Canal 12 = ' + (n === MEDIA_DMX_E16 ? '250–255' : (n * 10) + '–' + (n * 10 + 9)) + ' · canal 18 = ' + n : 'Canal 18 = ' + n);
+function setMediaDmxView(v) {
+  _mdxView = v === 'slots' ? 'slots' : 'pool';
+  renderMediaDmxSlots();
+}
+function renderMediaDmxSlots() {
+  const seg = document.getElementById('mediaDmxSeg');
+  if (!seg) return;
+  const any = _mediaPool.length > 0 || dmxMediaTable.size > 0;
+  seg.style.display = any ? 'flex' : 'none';
+  if (!any) _mdxView = 'pool';
+  for (const k of ['pool', 'slots']) {
+    const b = document.getElementById('mdxSeg-' + k);
+    b.classList.toggle('active', _mdxView === k);
+    b.setAttribute('aria-selected', String(_mdxView === k));
+  }
+  const grid = document.getElementById('mediaPool'), box = document.getElementById('mediaDmxSlots');
+  grid.style.display = _mdxView === 'slots' ? 'none' : '';
+  box.style.display = _mdxView === 'slots' ? 'block' : 'none';
+  if (_mdxView !== 'slots') { box.innerHTML = ''; return; }
+  const used = [...mediaDmxUsed(), ...dmxMediaTable.keys()];
+  const top = Math.max(MEDIA_DMX_E16, ...used);
+  let h = '';
+  for (let n = 1; n <= top; n++) {
+    const it = mediaByDmx(n), t = dmxMediaTable.get(n);
+    if (it) {
+      const th = it.thumb ? '<img src="' + it.thumb + '" alt="">' : icon(it.kind === 'vid' ? 'video' : 'image', 'ic-sm');
+      h += '<div class="mdx-row" id="mdxRow-' + n + '"><button type="button" class="mdx-main" onclick="openMediaDmxSheet(\'' + it.id + '\')">'
+        + '<span class="fxs-badge">' + n + '</span><span class="mdx-th">' + th + '</span>'
+        + '<span class="mdx-txt"><span class="mdx-name">' + escapeHtml(it.name) + '</span><span class="mdx-rng">' + _mdxRange(n) + '</span></span></button>'
+        + '<button type="button" class="mdx-x" aria-label="Libérer le n° ' + n + '" onclick="mediaDmxFree(' + n + ')">' + icon('x', 'ic-sm') + '</button></div>';
+    } else if (t) {
+      h += '<div class="mdx-row absent" id="mdxRow-' + n + '"><span class="mdx-main"><span class="fxs-badge">' + n + '</span><span class="mdx-th">' + icon(t.kind === 'vid' ? 'video' : 'image', 'ic-sm') + '</span>'
+        + '<span class="mdx-txt"><span class="mdx-name">' + escapeHtml(t.name) + ' <span class="fxs-tag">absent</span></span><span class="mdx-rng">' + _mdxRange(n) + '</span></span></span>'
+        + '<button type="button" class="mdx-x" aria-label="Libérer le n° ' + n + '" onclick="mediaDmxFree(' + n + ')">' + icon('x', 'ic-sm') + '</button></div>';
+    } else {
+      h += '<div class="mdx-row free" id="mdxRow-' + n + '"><span class="mdx-main"><span class="fxs-badge free">' + n + '</span>'
+        + '<span class="mdx-txt"><span class="mdx-name">libre</span><span class="mdx-rng">' + _mdxRange(n) + '</span></span></span></div>';
+    }
+  }
+  const none = _mediaPool.filter((m) => !Number.isInteger(m.dmx));
+  if (none.length) {
+    h += '<div class="sr-sublabel mdx-none-h">Sans n° DMX · ' + none.length + '</div>'
+      + none.map((it) => '<button type="button" class="mdx-row mdx-main nodmx" onclick="openMediaDmxSheet(\'' + it.id + '\')"><span class="fxs-badge free">–</span>'
+        + '<span class="mdx-txt"><span class="mdx-name">' + escapeHtml(it.name) + '</span></span></button>').join('');
+  }
+  box.innerHTML = h;
+}
+
+// ── Feuille « N° DMX de … » ──
+function openMediaDmxSheet(id) {
+  const it = _mediaPool.find((m) => m.id === id);
+  if (!it) return;
+  _sheet = { kind: 'mdxAssign', id, pick: Number.isInteger(it.dmx) ? it.dmx : (mediaDmxFirstFree() || null), err: '' };
+  renderSheet();
+}
+function mdxPick(n) { const s = _sheet; if (s && s.kind === 'mdxAssign') { s.pick = n; s.err = ''; _dmxSheetRender(); } }
+function mdxPickOther(v) {
+  if (_dmxSheetRendering) return;
+  const s = _sheet;
+  if (!s || s.kind !== 'mdxAssign') return;
+  const n = /^\s*\d{1,3}\s*$/.test(v) ? parseInt(v, 10) : NaN;
+  if (!Number.isInteger(n) || n < 1 || n > MEDIA_DMX_MAX) { s.err = 'N° de 1 à ' + MEDIA_DMX_MAX; _dmxSheetRender(); return; }
+  mdxPick(n);
+}
+function mdxAssignOk() {
+  const s = _sheet;
+  if (!s || s.kind !== 'mdxAssign' || !s.pick) return;
+  mediaDmxSet(s.id, s.pick);
+  closeSheet();
+}
+function mdxFreeOwn() {
+  const s = _sheet, it = s && _mediaPool.find((m) => m.id === s.id);
+  if (it && Number.isInteger(it.dmx)) mediaDmxFree(it.dmx);
+  closeSheet();
+}
+function mediaDmxSheetContent(s) {
+  const it = _mediaPool.find((m) => m.id === s.id);
+  if (!it) return null;
+  const own = Number.isInteger(it.dmx) ? it.dmx : null;
+  const short = (nm) => String(nm).replace(/\.\w+$/, '').slice(0, 6);
+  let chips = '';
+  for (let n = 1; n <= MEDIA_DMX_E16; n++) {
+    const m = mediaByDmx(n), t = dmxMediaTable.get(n);
+    const on = n === s.pick, here = n === own;
+    const cls = on ? ' on' : here ? ' here' : (m || t) ? ' taken' : '';
+    const sub = on ? 'choisi' : here ? 'ici' : m ? short(m.name) : t ? short(t.name) : 'libre';
+    chips += '<button type="button" class="fxs-cp' + cls + '" id="mdxCp-' + n + '" aria-pressed="' + on + '" onclick="mdxPick(' + n + ')"><b>' + n + '</b><small>' + escapeHtml(sub) + '</small></button>';
+  }
+  const p = s.pick, other = p && p !== own ? mediaByDmx(p) : null, resv = p && p !== own && !other ? dmxMediaTable.get(p) : null;
+  let status = '';
+  if (other) status = '<div class="fxs-res warn">' + icon('arrow-left-right', 'ic-sm') + ' <span>Le n° ' + p + ' est pris par « ' + escapeHtml(other.name) + ' » : ' + (own ? 'les deux médias échangent leur numéro.' : 'il passe sans n° DMX.') + '</span></div>';
+  else if (resv) status = '<div class="fxs-res warn">' + icon('triangle-alert', 'ic-sm') + ' <span>Le n° ' + p + ' est réservé à « ' + escapeHtml(resv.name) + ' » (absent du pool).</span></div>';
+  const okLabel = !p || p === own ? '' : other ? (own ? 'Échanger avec le n° ' : 'Prendre le n° ') + p : 'Assigner le n° ' + p;
+  return {
+    title: 'N° DMX de « ' + it.name.replace(/\.\w+$/, '') + ' »', form: false,
+    html: '<div class="fxs-res"><b>' + (own ? _mdxRange(own) : 'Sans n° DMX') + '</b></div>'
+      + '<div class="fxs-chips mdx-chips">' + chips + '</div>'
+      + '<label class="fxs-other">N° ' + (MEDIA_DMX_E16 + 1) + ' à ' + MEDIA_DMX_MAX + '<input type="text" inputmode="numeric" id="mdxOther" class="text-input" maxlength="3" autocomplete="off" value="' + (p > MEDIA_DMX_E16 ? p : '') + '" onchange="mdxPickOther(this.value)"></label>'
+      + (s.err ? '<p class="fxs-err" role="alert">' + escapeHtml(s.err) + '</p>' : '')
+      + (p && p > MEDIA_DMX_E16 && p !== own ? '<div class="fxs-res"><b>' + _mdxRange(p) + '</b></div>' : '')
+      + status
+      + '<div class="sr-actions mdx-actions">'
+      + (own ? '<button type="button" class="sr-del" id="mdxFree" onclick="mdxFreeOwn()">Libérer le n° ' + own + '</button>' : '')
+      + '<button type="button" class="sr-cancel" onclick="closeSheet()">Annuler</button>'
+      + (okLabel ? '<button type="button" class="sr-ok" id="mdxOk" onclick="mdxAssignOk()">' + okLabel + '</button>' : '')
+      + '</div>',
+  };
+}
 // ══════════════════════════ TORCH & VIBRATE (receiver) ══════════════════════════
 let torchEnabled = false, torchTrack = null, vibrateEnabled = true;
 
@@ -16599,7 +17495,7 @@ function onSeekEnd() {
   _mediaSeeking = false;
 }
 // ══════════════════════════ POOL MÉDIA ══════════════════════════
-let _mediaPool = [];        // { id, kind:'img'|'vid', name, file, thumb }
+let _mediaPool = [];        // { id, kind:'img'|'vid', name, file, thumb, dmx } (dmx : n° DMX 1–255 ou null, 63-dmx-slots.js)
 let _activeMediaId = null;
 let _poolSeq = 0;
 // Navigation de l'acteur sur l'écran de jeu (remplace l'ancien « avancer au clic »)
@@ -16659,6 +17555,7 @@ function onAddImages(files) {
   let first = null;
   for (const f of files) {
     const item = { id: 'm' + (++_poolSeq), kind: 'img', name: f.name || 'image', file: f, thumb: URL.createObjectURL(f) };
+    mediaDmxOnAdd(item);
     _mediaPool.push(item); if (!first) first = item;
   }
   renderPool();
@@ -16672,6 +17569,7 @@ function onAddVideos(files) {
   let first = null;
   for (const f of files) {
     const item = { id: 'm' + (++_poolSeq), kind: 'vid', name: f.name || 'vidéo', file: f, thumb: null };
+    mediaDmxOnAdd(item);
     _mediaPool.push(item); makeVideoThumb(item); if (!first) first = item;
   }
   renderPool();
@@ -16718,13 +17616,16 @@ function renderPool() {
       : `<div class="pool-fallback">${icon(it.kind === 'vid' ? 'video' : 'image', 'ic-lg')}</div>`;
     return `<div class="pool-tile${active ? ' active live-dot' : ''}" data-id="${it.id}" onclick="selectMedia('${it.id}')">`
       + thumb
-      + `<span class="pool-num">${idx + 1}</span>`
+      + (Number.isInteger(it.dmx)
+        ? `<button type="button" class="pool-num" aria-label="N° DMX ${it.dmx}" onclick="event.stopPropagation();openMediaDmxSheet('${it.id}')">${it.dmx}</button>`
+        : `<button type="button" class="pool-num free" aria-label="Sans n° DMX" onclick="event.stopPropagation();openMediaDmxSheet('${it.id}')">–</button>`)
       + `<span class="pool-kind">${icon(it.kind === 'vid' ? 'video' : 'image', 'ic-sm')}</span>`
       + `<button class="pool-del" aria-label="Retirer" onclick="event.stopPropagation();removeMedia('${it.id}')">${icon('x', 'ic-sm')}</button>`
       + `<span class="pool-name">${escapeHtml(it.name)}</span></div>`;
   }).join('');
   _pvUpdateMedia(); // l'aperçu affiche la vignette du média diffusé
   updateStatusRings();
+  if (typeof renderMediaDmxSlots === 'function') renderMediaDmxSlots();
 }
 
 // ── Réordonnancement du pool par glisser-déposer (tactile + souris) ──
@@ -16992,10 +17893,12 @@ function remoteOnScreenNeeds(id) {
   else broadcastVideo(it.file, it.id, ids);
 }
 
-function removeMedia(id) {
+// keepDmx : son n° DMX reste réservé (remplacement par un projet)
+function removeMedia(id, keepDmx) {
   const idx = _mediaPool.findIndex(m => m.id === id);
   if (idx < 0) return;
   const it = _mediaPool[idx];
+  if (!keepDmx) mediaDmxOnRemove(it);
   if (it.thumb && it.thumb.indexOf('blob:') === 0) { try { URL.revokeObjectURL(it.thumb); } catch (_) {} }
   const wasActive = (_activeMediaId === id);
   _mediaPool.splice(idx, 1);
@@ -17036,8 +17939,11 @@ function remoteOnScreenCached(id) {
 
 // Ordre du pool : tous les écrans (avance locale, n° de média de la console),
 // ou ceux d'une resynchronisation
+// (+ table des n° DMX de la passerelle, et emplacements d'effets d'un écran qui revient)
 function sendPoolOrder(target) {
   if (_mediaPool.length) sendMsg(Object.assign({ type: 'media:order', ids: _mediaPool.map(m => m.id) }, target ? { target } : {}));
+  if (typeof gwSyncSlots === 'function') gwSyncSlots();
+  if (target) sendDmxSlots(target);
 }
 
 function schedulePreload() { setTimeout(preloadPoolToScreen, 300); }
@@ -17785,8 +18691,13 @@ const PhoneUI = (() => {
 //   callers   appelants enregistrés (79-callers.js), photos
 //   rings     sons importés (81-ringtones.js, IndexedDB) et choix par type
 //             (son, volume, vibreur : setremote-ring-v1)
-//   memories  mémoires couleur et mémoires d'effet (62-memories.js)
-//   media     pool média (70-media-remote.js, en mémoire) : FACULTATIF à l'export
+//   memories  mémoires couleur et mémoires d'effet (62-memories.js), et
+//             emplacements DMX (63-dmx-slots.js) : effets enregistrés (slots)
+//             et table des n° DMX des médias (dmxMedia : n°, nom, type, sans
+//             fichier), toujours exportée avec les mémoires
+//   media     pool média (70-media-remote.js, en mémoire) : FACULTATIF à
+//             l'export ; chaque entrée porte son n° DMX (dmx, ou null).
+//             Ancien fichier sans dmx : n° = position dans la liste
 //   work      état de travail : « Séquence en cours » et « Fil en cours » de la
 //             discussion (photo du contact comprise). Toujours exporté ; à
 //             l'import dans le projet courant, seulement s'il est demandé
@@ -18416,6 +19327,8 @@ const _PRJ_OUT = {
     return {
       color: _prjMems(_prjLsJson(_PRJ_COLOR_KEY), _prjColorMem).slice(0, PRJ_LIMITS.memories),
       fx: _prjMems(_prjLsJson(_PRJ_FX_KEY), _prjFxMem).slice(0, PRJ_LIMITS.memories),
+      slots: fxSlotsSanitize(JSON.parse(JSON.stringify(fxSlots))),
+      dmxMedia: _prjDmxMediaList(),
     };
   },
   async media(F) {
@@ -18424,7 +19337,7 @@ const _PRJ_OUT = {
       if (!it.file || typeof it.file.arrayBuffer !== 'function') continue;
       const mime = String(it.file.type || '').toLowerCase();
       const t = _PRJ_MIME_RE.media.test(mime) ? mime : (it.kind === 'vid' ? 'video/mp4' : 'image/jpeg');
-      list.push({ id: it.id, kind: it.kind === 'vid' ? 'vid' : 'img', name: _prjLine(it.name, 120) || 'media', file: await F.blob(it.file, t) });
+      list.push({ id: it.id, kind: it.kind === 'vid' ? 'vid' : 'img', name: _prjLine(it.name, 120) || 'media', dmx: Number.isInteger(it.dmx) ? it.dmx : null, file: await F.blob(it.file, t) });
     }
     return { list };
   },
@@ -18437,12 +19350,18 @@ const _PRJ_OUT = {
     return { seq, chat, avatar: av ? await F.dataUrl(av) : null, images };
   },
 };
+// Table des n° DMX des médias : réservations et médias du pool (n°, nom, type)
+function _prjDmxMediaList() {
+  const t = new Map(dmxMediaTable);
+  for (const it of _mediaPool) if (Number.isInteger(it.dmx)) t.set(it.dmx, { name: _prjLine(it.name, 120) || 'media', kind: it.kind === 'vid' ? 'vid' : 'img' });
+  return [...t.entries()].sort((a, b) => a[0] - b[0]).map(([n, e]) => ({ n, name: e.name, kind: e.kind }));
+}
 function _prjCounts(data) {
   const c = {};
   for (const s of Object.keys(data)) {
     const d = data[s];
     if (s === 'calls') c.calls = CALL_LISTS.reduce((n, k) => n + d[k].length, 0);
-    else if (s === 'memories') c.memories = d.color.length + d.fx.length;
+    else if (s === 'memories') c.memories = d.color.length + d.fx.length + d.slots.length;
     else if (s === 'rings') c.rings = d.lib.length;
     else if (s === 'work') c.work = (d.seq && d.seq.steps.length ? 1 : 0) + (d.chat && d.chat.msgs.length ? 1 : 0);
     else c[s] = d.list.length;
@@ -18585,16 +19504,27 @@ const _PRJ_IN = {
     }).filter(Boolean);
     return { lib, settings: _prjRingSettings(o && o.settings) };
   },
-  memories(o) { return { color: _prjMems(o && o.color, _prjColorMem), fx: _prjMems(o && o.fx, _prjFxMem) }; },
+  // Ancien fichier sans emplacements DMX : aucun
+  memories(o) {
+    return {
+      color: _prjMems(o && o.color, _prjColorMem), fx: _prjMems(o && o.fx, _prjFxMem),
+      slots: fxSlotsSanitize(_prjArr(o && o.slots, _PRJ_RAW_MAX)),
+      dmxMedia: [...dmxMediaSanitize(_prjArr(o && o.dmxMedia, _PRJ_RAW_MAX)).entries()].map(([n, e]) => ({ n, name: e.name, kind: e.kind })),
+    };
+  },
   media(o, z) {
-    const ids = new Set();
-    return { list: _prjArr(o && o.list, _PRJ_RAW_MAX).map((e) => {
+    const ids = new Set(), nums = new Set();
+    return { list: _prjArr(o && o.list, _PRJ_RAW_MAX).map((e, i) => {
       if (!e || typeof e !== 'object' || typeof e.id !== 'string' || !_SEQ_ID_RE.test(e.id) || ids.has(e.id)) return null;
       const r = _prjRef(z, e.file, 'media');
       if (!r) return null;
       ids.add(e.id);
       const kind = r.t.startsWith('video/') ? 'vid' : 'img';
-      return { id: e.id, kind, name: _prjLine(e.name, 120) || (kind === 'vid' ? 'vidéo' : 'image'), file: r };
+      // n° DMX ; migration (fichier d'avant les n° DMX, sans le champ) : position dans la liste
+      let dmx = Object.prototype.hasOwnProperty.call(e, 'dmx') ? e.dmx : (i < MEDIA_DMX_MAX ? i + 1 : null);
+      if (!Number.isInteger(dmx) || dmx < 1 || dmx > MEDIA_DMX_MAX || nums.has(dmx)) dmx = null;
+      if (dmx) nums.add(dmx);
+      return { id: e.id, kind, name: _prjLine(e.name, 120) || (kind === 'vid' ? 'vidéo' : 'image'), dmx, file: r };
     }).filter(Boolean) };
   },
   work(o, z) {
@@ -18610,7 +19540,7 @@ function _prjEmpty(s) {
     case 'seq': return { list: [], images: {} };
     case 'calls': return { call: [], sms: [], notif: [] };
     case 'rings': return { lib: [], settings: _prjRingSettings(null) };
-    case 'memories': return { color: [], fx: [] };
+    case 'memories': return { color: [], fx: [], slots: [], dmxMedia: [] };
     case 'work': return { seq: _prjCurSeq({}), chat: _prjThread({ name: '', actor: '', msgs: [] }), avatar: null, images: {} };
     default: return { list: [] };
   }
@@ -18743,11 +19673,26 @@ const _PRJ_APPLY = {
       }
       _prjLsWrite(key, JSON.stringify(cur));
     }
+    // Emplacements DMX : le n° est celui que la console appelle, jamais renuméroté.
+    // Ajouter : un n° déjà pris ici est gardé (l'importé est compté ignoré).
+    if (mode === 'replace') {
+      r.removed += fxSlots.length;
+      fxSlotsReplaceAll(d.slots); r.added += fxSlots.length;
+      dmxMediaReplaceAll(d.dmxMedia);
+    } else {
+      const have = new Set(fxSlots.map((e) => e.n));
+      const add = d.slots.filter((e) => !have.has(e.n));
+      r.skipped += d.slots.length - add.length; r.added += add.length;
+      fxSlotsReplaceAll(fxSlots.concat(add));
+      const taken = new Set([...dmxMediaTable.keys(), ...mediaDmxUsed()]);
+      dmxMediaReplaceAll(_prjDmxMediaList().concat(d.dmxMedia.filter((e) => !taken.has(e.n))));
+    }
+    mediaDmxRelink();
     return r;
   },
   async media(p, d, mode, maps, R) {
     const r = _prjRes();
-    if (mode === 'replace') { r.removed = _mediaPool.length; for (const it of [..._mediaPool]) removeMedia(it.id); }
+    if (mode === 'replace') { r.removed = _mediaPool.length; for (const it of [..._mediaPool]) removeMedia(it.id, true); }
     for (const e of d.list) {
       if (_mediaPool.length >= PRJ_LIMITS.media) { r.skipped++; continue; }
       let blob = null;
@@ -18755,6 +19700,10 @@ const _PRJ_APPLY = {
       if (!blob) { r.skipped++; _prjWarn(R, 'media', 'file', e.name); continue; }
       const file = new File([blob], e.name, { type: e.file.t });
       const item = { id: 'm' + (++_poolSeq), kind: e.kind, name: e.name, file, thumb: e.kind === 'img' ? URL.createObjectURL(file) : null };
+      // n° DMX du fichier (pris sur une réservation), sinon comme un ajout ; null : sans n°
+      if (e.dmx && !mediaByDmx(e.dmx)) mediaDmxTake(item, e.dmx);
+      else if (e.dmx) mediaDmxOnAdd(item);
+      else item.dmx = null;
       _mediaPool.push(item);
       if (e.kind === 'vid') makeVideoThumb(item);
       maps.media.set(e.id, item.id);
@@ -18915,7 +19864,7 @@ async function _prjRefresh(done) {
     loadSavedSeqs();
     renderSeq();
   }
-  if (has('memories')) { loadColorMemories(); renderColorMemories(); loadFxMemories(); renderFxMemories(); }
+  if (has('memories')) { loadColorMemories(); renderColorMemories(); loadFxMemories(); renderFxMemories(); dmxSlotsChanged('all'); }
   if (has('media')) { renderPool(); sendPoolOrder(); schedulePreload(); }
 }
 // Applique les sections want d'un projet ouvert (p) ; clearMissing : sections absentes vidées
@@ -25500,6 +26449,7 @@ function gwStart() {
   });
   _gw = { engine, pendingTrig: [], trigChain: Promise.resolve(), statsTimer: setInterval(gwStatsTick, 1000) };
   gwSyncTriggerEntries();
+  gwSyncSlots();
   engine.start();
   gwListen();
   gwRender();
@@ -25705,6 +26655,12 @@ function gwSyncTriggerEntries() {
   ringPreloadGatewayEntries();
 }
 
+// Emplacements DMX (63-dmx-slots.js) : effets enregistrés (canal 17) et n° de
+// média (canaux 12 et 18) → position dans le pool ; un n° libre ne change rien
+function gwSyncSlots() {
+  if (_gw) _gw.engine.setSlots(dmxSlotTable());
+}
+
 // ── Patch ──
 // Écrans proposés : appairés (screenId annoncé dans caps), puis patchés absents
 function gwKnownScreens() {
@@ -25841,7 +26797,7 @@ function gwIdentify(id) {
 let _gwView = null, _gwMonitorId = null, _gwMonitorPct = false, _gwChannelsMode = DMX_DEFAULT_PERSONALITY;
 let _gwRenderTimer = null, _gwPdfError = null;
 
-const _GW_MODE_DESC = { simple3: 'R · G · B', color5: 'Dimmer · RGB · Strobo', standard8: '+ CCT · Tint · Mix', extended16: '+ Effet · Média · Appel · SMS' };
+const _GW_MODE_DESC = { simple3: 'R · G · B', color5: 'Dimmer · RGB · Strobo', standard8: '+ CCT · Tint · Mix', extended16: '+ Effet · Média · Appel · SMS', extended18: '+ Effet enregistré · Média n°' };
 const _GW_SHORT_LABEL = { mix: 'Mix', strobe: 'Strobo' };
 // Valeurs DMX résumées pour le pupitreur (table 17)
 const _GW_CH_VALUES = {
@@ -25859,7 +26815,11 @@ const _GW_CH_VALUES = {
   call: '0 raccrocher · 10 = n°1 … 200 = n°20',
   sms: '0 effacer · 10 = n°1 … 200 = n°20',
   screen: '0–127 allumé · 128–255 noir',
+  savedEffect: '0 aucun · 1–255 = effet enregistré n°',
+  mediaNumber: '0 aucun · 1–255 = média n°',
 };
+// Modes à emplacements (n × 10 à n × 10 + 9) ; à 16 bits de Dimmer
+const _GW_SLOT_MODES = ['extended16', 'extended18'];
 
 function openDmxGateway() {
   gwLoadSettings();
@@ -26081,14 +27041,14 @@ function renderGwPatch() {
     warnEl.style.display = 'block';
   } else warnEl.style.display = 'none';
   const modes = document.getElementById('gwModes');
-  modes.innerHTML = ['simple3', 'color5', 'standard8', 'extended16'].map((m) => '<button type="button" class="gw-mode" onclick="gwOpenChannels(\'' + m + '\')"><span>'
+  modes.innerHTML = ['simple3', 'color5', 'standard8', 'extended16', 'extended18'].map((m) => '<button type="button" class="gw-mode" onclick="gwOpenChannels(\'' + m + '\')"><span>'
     + SRDMX.PERSONALITIES[m].name + '</span><span>' + _GW_MODE_DESC[m] + '</span></button>').join('');
 }
 
 // ── 16 · Écran patché : tous les canaux ──
 function _gwMeaning(key, v, ctx) {
   switch (key) {
-    case 'dimmer': return Math.round((ctx.e.personality === 'extended16' ? ((v << 8) | (ctx.slice[1] || 0)) / 65535 : v / 255) * 100) + ' %';
+    case 'dimmer': return Math.round((_GW_SLOT_MODES.includes(ctx.e.personality) ? ((v << 8) | (ctx.slice[1] || 0)) / 65535 : v / 255) * 100) + ' %';
     case 'dimmerFine': return '—';
     case 'red': case 'green': case 'blue': return Math.round(v / 255 * 100) + ' %';
     case 'cct': return _gwThousands(Math.round(SRDMX.dmxToKelvin(v) / 100) * 100) + ' K';
@@ -26097,16 +27057,30 @@ function _gwMeaning(key, v, ctx) {
     case 'strobe': return v ? _gwFmt(SRDMX.decodeStrobe(v).freq, 1) + ' Hz' : 'arrêt';
     case 'effect': { const s = SRDMX.slotOf(v, SRDMX.EFFECTS.length); return s === 0 ? 'aucun' : s ? SRDMX.EFFECTS[s - 1].label : 'inchangé'; }
     case 'effectSpeed': {
-      const fx = ctx.look && ctx.look.effect && SRDMX.EFFECTS.find((x) => x.name === ctx.look.effect.name);
+      const le = ctx.look && ctx.look.effect;
+      if (le && le.slot) {
+        const sl = fxSlotGet(le.slot), fx = sl && SRDMX.EFFECTS.find((x) => x.name === sl.effect);
+        if (!sl || sl.speed !== 'channel') return 'figée';
+        return fx ? _gwFmt(SRDMX.effectSpeed(fx, v), 2) + ' ' + fx.unit : '—';
+      }
+      const fx = le && SRDMX.EFFECTS.find((x) => x.name === le.name);
       return fx ? _gwFmt(SRDMX.effectSpeed(fx, v), 2) + ' ' + fx.unit : '—';
     }
-    case 'media': { const s = SRDMX.slotOf(v, SRDMX.MEDIA_ITEMS); return s === 0 ? 'masqué' : s ? 'n°' + s : 'inchangé'; }
+    case 'media': { const s = SRDMX.slotOf(v, SRDMX.MEDIA_ITEMS); return s === 0 ? 'masqué' : s ? _gwMediaMeaning(s) : 'inchangé'; }
+    case 'savedEffect': { if (!v) return 'aucun'; const sl = fxSlotGet(v); return sl ? 'n°' + v + ' · ' + sl.name : 'n°' + v + ' libre, inchangé'; }
+    case 'mediaNumber': return v ? _gwMediaMeaning(v) : 'aucun';
     case 'playback': return { play: 'lecture', pause: 'pause', loop: 'boucle', rewind: 'début' }[SRDMX.playbackOf(v)];
     case 'call': { const s = SRDMX.slotOf(v, SRDMX.CALL_ITEMS); return s === 0 ? 'raccroché' : s ? 'n°' + s : 'inchangé'; }
     case 'sms': { const s = SRDMX.slotOf(v, SRDMX.SMS_ITEMS); return s === 0 ? 'aucun' : s ? 'n°' + s : 'inchangé'; }
     case 'screen': return v >= 128 ? 'noir' : 'allumé';
   }
   return '';
+}
+
+// N° DMX de média : nom du média du pool, sinon libre (rien ne change)
+function _gwMediaMeaning(n) {
+  const it = mediaByDmx(n);
+  return it ? 'n°' + n + ' · ' + it.name : 'n°' + n + ' libre, inchangé';
 }
 
 function renderGwMonitor() {
@@ -26172,7 +27146,7 @@ function renderGwChannels() {
   document.getElementById('gwChRows').innerHTML = pers.channels.map((c) => '<div class="gw-crow"><span>' + c.n + '</span><span>'
     + escapeHtml(_GW_SHORT_LABEL[c.key] || c.label) + '</span><span>' + escapeHtml(_GW_CH_VALUES[c.key] || '') + '</span></div>').join('');
   // Rappel des « emplacements » : seulement pour le mode qui en a (Étendu 16)
-  document.getElementById('gwChNote').style.display = pers.id === 'extended16' ? 'block' : 'none';
+  document.getElementById('gwChNote').style.display = _GW_SLOT_MODES.includes(pers.id) ? 'block' : 'none';
   const err = document.getElementById('gwPdfError');
   err.textContent = _gwPdfError ? (_GW_PDF_ERRORS[_gwPdfError] || _GW_PDF_ERRORS.default) : '';
   err.style.display = _gwPdfError ? 'block' : 'none';
@@ -26217,6 +27191,7 @@ const _GW_PDF_CSS = '@page{size:A4;margin:14mm 12mm}'
   + '.num{font-family:"DM Mono",ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono","Liberation Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}'
   + 'td.n{width:9mm;text-align:right}'
   + '.empty{margin:0}'
+  + 'tr.free td{color:#444}'
   + '.note{margin:8pt 0 0;padding:6pt 8pt;border:.75pt solid #000;font-size:9pt;break-inside:avoid;page-break-inside:avoid}';
 
 function _gwPdfDate(d) {
@@ -26249,9 +27224,10 @@ function gwChannelsPdfHtml(now) {
       + '<table class="channels"><thead><tr><th>N°</th><th>Fonction</th><th>Valeurs</th></tr></thead><tbody>'
       + pers.channels.map((c) => '<tr><td class="num n">' + c.n + '</td><td>' + esc(_GW_SHORT_LABEL[c.key] || c.label) + '</td><td>' + esc(_GW_CH_VALUES[c.key] || '') + '</td></tr>').join('')
       + '</tbody></table>'
-      + (pers.id === 'extended16' && note ? '<p class="note">' + esc(note) + '</p>' : '')
+      + (_GW_SLOT_MODES.includes(pers.id) && note ? '<p class="note">' + esc(note) + '</p>' : '')
       + '</section>';
   }
+  h += _gwPdfSlotsHtml(modes);
   // Document assemblé hors de la page (inerte), puis sérialisé
   const doc = document.implementation.createHTMLDocument(GW_PDF_TITLE);
   doc.documentElement.lang = 'fr';
@@ -26263,6 +27239,64 @@ function gwChannelsPdfHtml(now) {
   doc.head.append(style);
   doc.body.innerHTML = h;
   return '<!DOCTYPE html>' + doc.documentElement.outerHTML;
+}
+
+// Récapitulatif des emplacements DMX (63-dmx-slots.js) : effets enregistrés
+// (canal 17, Étendu 18) et n° de média (canal 12, et 18 en Étendu 18), libres
+// compris. Seulement pour les modes qui les appellent.
+function _gwRuns(nums) { // [1,2,3,5] → '1–3, 5'
+  const out = [];
+  for (let i = 0; i < nums.length; i++) {
+    let j = i;
+    while (j + 1 < nums.length && nums[j + 1] === nums[j] + 1) j++;
+    out.push(j > i ? nums[i] + '–' + nums[j] : String(nums[i]));
+    i = j;
+  }
+  return out.join(', ');
+}
+function _gwFree(used, max) { const f = []; for (let n = 1; n <= max; n++) if (!used.has(n)) f.push(n); return f; }
+const _gwCh12 = (n) => (n > MEDIA_DMX_E16 ? '—' : n === MEDIA_DMX_E16 ? '250–255' : (n * 10) + '–' + (n * 10 + 9));
+function _gwCh12Runs(nums) { // n° libres du canal 12 → plages de valeurs fusionnées
+  const out = [];
+  for (let i = 0; i < nums.length; i++) {
+    let j = i;
+    while (j + 1 < nums.length && nums[j + 1] === nums[j] + 1) j++;
+    out.push((nums[i] * 10) + '–' + (nums[j] === MEDIA_DMX_E16 ? 255 : nums[j] * 10 + 9));
+    i = j;
+  }
+  return out.join(', ') || '—';
+}
+function _gwPdfSlotsHtml(modes) {
+  const esc = escapeHtml;
+  const e18 = modes.includes('extended18');
+  if (!e18 && !modes.includes('extended16')) return '';
+  const row = (cells, cls) => '<tr' + (cls ? ' class="' + cls + '"' : '') + '>' + cells.map((c, i) => '<td' + (i < 2 ? ' class="num"' : '') + '>' + c + '</td>').join('') + '</tr>';
+  let h = '';
+  if (e18) {
+    const used = new Set(fxSlots.map((x) => x.n)), free = _gwFree(used, FX_SLOT_MAX);
+    h += '<section class="slots" data-slots="effects"><h2>Effets enregistrés — canal 17</h2>'
+      + '<table><thead><tr><th>Valeur</th><th>N°</th><th>Emplacement</th></tr></thead><tbody>'
+      + row(['0', '—', 'Aucun : le canal 10 (Effet) décide'])
+      + fxSlots.map((x) => row([String(x.n), String(x.n), esc(x.name) + ' · ' + esc(EFFECT_CONFIG[x.effect].name)
+        + ' · ' + (x.speed === 'channel' ? 'vitesse au canal 11' : 'vitesse figée') + (fxSlotFlashes(x) ? ' · <b>Flashs</b>' : '')])).join('')
+      + (free.length ? row([_gwRuns(free), _gwRuns(free), 'Libres : ne font rien'], 'free') : '')
+      + '</tbody></table></section>';
+  }
+  const media = [];
+  for (const [n, t] of dmxMediaTable) media.push({ n, it: mediaByDmx(n), t });
+  for (const it of _mediaPool) if (Number.isInteger(it.dmx) && !dmxMediaTable.has(it.dmx)) media.push({ n: it.dmx, it, t: null });
+  media.sort((a, b) => a.n - b.n);
+  const max = e18 ? MEDIA_DMX_MAX : MEDIA_DMX_E16;
+  const shown = media.filter((m) => m.n <= max);
+  const usedM = new Set(shown.filter((m) => m.it).map((m) => m.n)), freeM = _gwFree(usedM, max);
+  const label = (m) => { const nm = m.it ? m.it.name : m.t.name, k = m.it ? m.it.kind : m.t.kind; return esc(nm) + (k === 'vid' ? ' (vidéo)' : '') + (m.it ? '' : ' · absent du pool : ne fait rien'); };
+  h += '<section class="slots" data-slots="media"><h2>Médias — ' + (e18 ? 'canaux 12 et 18' : 'canal 12') + '</h2>'
+    + '<table><thead><tr><th>Canal 12</th><th>' + (e18 ? 'Canal 18' : 'N°') + '</th><th>Média</th></tr></thead><tbody>'
+    + row(['0', e18 ? '0' : '—', e18 ? 'Canal 12 : masquer le média · canal 18 : aucun, le canal 12 décide' : 'Masquer le média'])
+    + shown.map((m) => row([_gwCh12(m.n), String(m.n), label(m)], m.it ? '' : 'free')).join('')
+    + (freeM.length ? row([_gwCh12Runs(freeM.filter((n) => n <= MEDIA_DMX_E16)), _gwRuns(freeM), 'Libres : ne font rien'], 'free') : '')
+    + '</tbody></table></section>';
+  return h;
 }
 
 // Bouton « PDF »
@@ -29486,7 +30520,8 @@ async function prepRunAll() {
   _prep = { running: true, targets, cur: null, failed: new Set() };
   renderOfflineView();
   try {
-    if (_mediaPool.length) sendPoolOrder({ screens: targets }); // n° des médias (console, avance au clic)
+    if (_mediaPool.length) sendPoolOrder({ screens: targets }); // n° des médias (console, avance au clic) + emplacements DMX
+    else sendDmxSlots({ screens: targets });
     for (const it of items) {
       if (!_prep.running) break;
       const lack = targets.filter((s) => !_prep.failed.has(s) && !prepHas(s, it));
@@ -30932,6 +31967,8 @@ function renderMediaBarRow() {
 buildEffectCards();
 loadFxMemories();
 renderFxMemories();
+loadDmxSlots();        // emplacements DMX : effets enregistrés, n° des médias (63-dmx-slots.js)
+renderDmxSlotsUi();
 
 // ── Onglet Tel : état initial des options, sons par type (bibliothèque en
 // IndexedDB, chargée en arrière-plan), appels, SMS et notifications

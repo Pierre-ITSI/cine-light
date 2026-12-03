@@ -200,7 +200,8 @@ async function prepRunAll() {
   _prep = { running: true, targets, cur: null, failed: new Set() };
   renderOfflineView();
   try {
-    if (_mediaPool.length) sendPoolOrder({ screens: targets }); // n° des médias (console, avance au clic)
+    if (_mediaPool.length) sendPoolOrder({ screens: targets }); // n° des médias (console, avance au clic) + emplacements DMX
+    else sendDmxSlots({ screens: targets });
     for (const it of items) {
       if (!_prep.running) break;
       const lack = targets.filter((s) => !_prep.failed.has(s) && !prepHas(s, it));

@@ -3,6 +3,8 @@
 buildEffectCards();
 loadFxMemories();
 renderFxMemories();
+loadDmxSlots();        // emplacements DMX : effets enregistrés, n° des médias (63-dmx-slots.js)
+renderDmxSlotsUi();
 
 // ── Onglet Tel : état initial des options, sons par type (bibliothèque en
 // IndexedDB, chargée en arrière-plan), appels, SMS et notifications

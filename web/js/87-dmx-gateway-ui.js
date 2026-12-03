@@ -15,7 +15,7 @@
 let _gwView = null, _gwMonitorId = null, _gwMonitorPct = false, _gwChannelsMode = DMX_DEFAULT_PERSONALITY;
 let _gwRenderTimer = null, _gwPdfError = null;
 
-const _GW_MODE_DESC = { simple3: 'R · G · B', color5: 'Dimmer · RGB · Strobo', standard8: '+ CCT · Tint · Mix', extended16: '+ Effet · Média · Appel · SMS' };
+const _GW_MODE_DESC = { simple3: 'R · G · B', color5: 'Dimmer · RGB · Strobo', standard8: '+ CCT · Tint · Mix', extended16: '+ Effet · Média · Appel · SMS', extended18: '+ Effet enregistré · Média n°' };
 const _GW_SHORT_LABEL = { mix: 'Mix', strobe: 'Strobo' };
 // Valeurs DMX résumées pour le pupitreur (table 17)
 const _GW_CH_VALUES = {
@@ -33,7 +33,11 @@ const _GW_CH_VALUES = {
   call: '0 raccrocher · 10 = n°1 … 200 = n°20',
   sms: '0 effacer · 10 = n°1 … 200 = n°20',
   screen: '0–127 allumé · 128–255 noir',
+  savedEffect: '0 aucun · 1–255 = effet enregistré n°',
+  mediaNumber: '0 aucun · 1–255 = média n°',
 };
+// Modes à emplacements (n × 10 à n × 10 + 9) ; à 16 bits de Dimmer
+const _GW_SLOT_MODES = ['extended16', 'extended18'];
 
 function openDmxGateway() {
   gwLoadSettings();
@@ -255,14 +259,14 @@ function renderGwPatch() {
     warnEl.style.display = 'block';
   } else warnEl.style.display = 'none';
   const modes = document.getElementById('gwModes');
-  modes.innerHTML = ['simple3', 'color5', 'standard8', 'extended16'].map((m) => '<button type="button" class="gw-mode" onclick="gwOpenChannels(\'' + m + '\')"><span>'
+  modes.innerHTML = ['simple3', 'color5', 'standard8', 'extended16', 'extended18'].map((m) => '<button type="button" class="gw-mode" onclick="gwOpenChannels(\'' + m + '\')"><span>'
     + SRDMX.PERSONALITIES[m].name + '</span><span>' + _GW_MODE_DESC[m] + '</span></button>').join('');
 }
 
 // ── 16 · Écran patché : tous les canaux ──
 function _gwMeaning(key, v, ctx) {
   switch (key) {
-    case 'dimmer': return Math.round((ctx.e.personality === 'extended16' ? ((v << 8) | (ctx.slice[1] || 0)) / 65535 : v / 255) * 100) + ' %';
+    case 'dimmer': return Math.round((_GW_SLOT_MODES.includes(ctx.e.personality) ? ((v << 8) | (ctx.slice[1] || 0)) / 65535 : v / 255) * 100) + ' %';
     case 'dimmerFine': return '—';
     case 'red': case 'green': case 'blue': return Math.round(v / 255 * 100) + ' %';
     case 'cct': return _gwThousands(Math.round(SRDMX.dmxToKelvin(v) / 100) * 100) + ' K';
@@ -271,16 +275,30 @@ function _gwMeaning(key, v, ctx) {
     case 'strobe': return v ? _gwFmt(SRDMX.decodeStrobe(v).freq, 1) + ' Hz' : 'arrêt';
     case 'effect': { const s = SRDMX.slotOf(v, SRDMX.EFFECTS.length); return s === 0 ? 'aucun' : s ? SRDMX.EFFECTS[s - 1].label : 'inchangé'; }
     case 'effectSpeed': {
-      const fx = ctx.look && ctx.look.effect && SRDMX.EFFECTS.find((x) => x.name === ctx.look.effect.name);
+      const le = ctx.look && ctx.look.effect;
+      if (le && le.slot) {
+        const sl = fxSlotGet(le.slot), fx = sl && SRDMX.EFFECTS.find((x) => x.name === sl.effect);
+        if (!sl || sl.speed !== 'channel') return 'figée';
+        return fx ? _gwFmt(SRDMX.effectSpeed(fx, v), 2) + ' ' + fx.unit : '—';
+      }
+      const fx = le && SRDMX.EFFECTS.find((x) => x.name === le.name);
       return fx ? _gwFmt(SRDMX.effectSpeed(fx, v), 2) + ' ' + fx.unit : '—';
     }
-    case 'media': { const s = SRDMX.slotOf(v, SRDMX.MEDIA_ITEMS); return s === 0 ? 'masqué' : s ? 'n°' + s : 'inchangé'; }
+    case 'media': { const s = SRDMX.slotOf(v, SRDMX.MEDIA_ITEMS); return s === 0 ? 'masqué' : s ? _gwMediaMeaning(s) : 'inchangé'; }
+    case 'savedEffect': { if (!v) return 'aucun'; const sl = fxSlotGet(v); return sl ? 'n°' + v + ' · ' + sl.name : 'n°' + v + ' libre, inchangé'; }
+    case 'mediaNumber': return v ? _gwMediaMeaning(v) : 'aucun';
     case 'playback': return { play: 'lecture', pause: 'pause', loop: 'boucle', rewind: 'début' }[SRDMX.playbackOf(v)];
     case 'call': { const s = SRDMX.slotOf(v, SRDMX.CALL_ITEMS); return s === 0 ? 'raccroché' : s ? 'n°' + s : 'inchangé'; }
     case 'sms': { const s = SRDMX.slotOf(v, SRDMX.SMS_ITEMS); return s === 0 ? 'aucun' : s ? 'n°' + s : 'inchangé'; }
     case 'screen': return v >= 128 ? 'noir' : 'allumé';
   }
   return '';
+}
+
+// N° DMX de média : nom du média du pool, sinon libre (rien ne change)
+function _gwMediaMeaning(n) {
+  const it = mediaByDmx(n);
+  return it ? 'n°' + n + ' · ' + it.name : 'n°' + n + ' libre, inchangé';
 }
 
 function renderGwMonitor() {
@@ -346,7 +364,7 @@ function renderGwChannels() {
   document.getElementById('gwChRows').innerHTML = pers.channels.map((c) => '<div class="gw-crow"><span>' + c.n + '</span><span>'
     + escapeHtml(_GW_SHORT_LABEL[c.key] || c.label) + '</span><span>' + escapeHtml(_GW_CH_VALUES[c.key] || '') + '</span></div>').join('');
   // Rappel des « emplacements » : seulement pour le mode qui en a (Étendu 16)
-  document.getElementById('gwChNote').style.display = pers.id === 'extended16' ? 'block' : 'none';
+  document.getElementById('gwChNote').style.display = _GW_SLOT_MODES.includes(pers.id) ? 'block' : 'none';
   const err = document.getElementById('gwPdfError');
   err.textContent = _gwPdfError ? (_GW_PDF_ERRORS[_gwPdfError] || _GW_PDF_ERRORS.default) : '';
   err.style.display = _gwPdfError ? 'block' : 'none';
@@ -391,6 +409,7 @@ const _GW_PDF_CSS = '@page{size:A4;margin:14mm 12mm}'
   + '.num{font-family:"DM Mono",ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono","Liberation Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}'
   + 'td.n{width:9mm;text-align:right}'
   + '.empty{margin:0}'
+  + 'tr.free td{color:#444}'
   + '.note{margin:8pt 0 0;padding:6pt 8pt;border:.75pt solid #000;font-size:9pt;break-inside:avoid;page-break-inside:avoid}';
 
 function _gwPdfDate(d) {
@@ -423,9 +442,10 @@ function gwChannelsPdfHtml(now) {
       + '<table class="channels"><thead><tr><th>N°</th><th>Fonction</th><th>Valeurs</th></tr></thead><tbody>'
       + pers.channels.map((c) => '<tr><td class="num n">' + c.n + '</td><td>' + esc(_GW_SHORT_LABEL[c.key] || c.label) + '</td><td>' + esc(_GW_CH_VALUES[c.key] || '') + '</td></tr>').join('')
       + '</tbody></table>'
-      + (pers.id === 'extended16' && note ? '<p class="note">' + esc(note) + '</p>' : '')
+      + (_GW_SLOT_MODES.includes(pers.id) && note ? '<p class="note">' + esc(note) + '</p>' : '')
       + '</section>';
   }
+  h += _gwPdfSlotsHtml(modes);
   // Document assemblé hors de la page (inerte), puis sérialisé
   const doc = document.implementation.createHTMLDocument(GW_PDF_TITLE);
   doc.documentElement.lang = 'fr';
@@ -437,6 +457,64 @@ function gwChannelsPdfHtml(now) {
   doc.head.append(style);
   doc.body.innerHTML = h;
   return '<!DOCTYPE html>' + doc.documentElement.outerHTML;
+}
+
+// Récapitulatif des emplacements DMX (63-dmx-slots.js) : effets enregistrés
+// (canal 17, Étendu 18) et n° de média (canal 12, et 18 en Étendu 18), libres
+// compris. Seulement pour les modes qui les appellent.
+function _gwRuns(nums) { // [1,2,3,5] → '1–3, 5'
+  const out = [];
+  for (let i = 0; i < nums.length; i++) {
+    let j = i;
+    while (j + 1 < nums.length && nums[j + 1] === nums[j] + 1) j++;
+    out.push(j > i ? nums[i] + '–' + nums[j] : String(nums[i]));
+    i = j;
+  }
+  return out.join(', ');
+}
+function _gwFree(used, max) { const f = []; for (let n = 1; n <= max; n++) if (!used.has(n)) f.push(n); return f; }
+const _gwCh12 = (n) => (n > MEDIA_DMX_E16 ? '—' : n === MEDIA_DMX_E16 ? '250–255' : (n * 10) + '–' + (n * 10 + 9));
+function _gwCh12Runs(nums) { // n° libres du canal 12 → plages de valeurs fusionnées
+  const out = [];
+  for (let i = 0; i < nums.length; i++) {
+    let j = i;
+    while (j + 1 < nums.length && nums[j + 1] === nums[j] + 1) j++;
+    out.push((nums[i] * 10) + '–' + (nums[j] === MEDIA_DMX_E16 ? 255 : nums[j] * 10 + 9));
+    i = j;
+  }
+  return out.join(', ') || '—';
+}
+function _gwPdfSlotsHtml(modes) {
+  const esc = escapeHtml;
+  const e18 = modes.includes('extended18');
+  if (!e18 && !modes.includes('extended16')) return '';
+  const row = (cells, cls) => '<tr' + (cls ? ' class="' + cls + '"' : '') + '>' + cells.map((c, i) => '<td' + (i < 2 ? ' class="num"' : '') + '>' + c + '</td>').join('') + '</tr>';
+  let h = '';
+  if (e18) {
+    const used = new Set(fxSlots.map((x) => x.n)), free = _gwFree(used, FX_SLOT_MAX);
+    h += '<section class="slots" data-slots="effects"><h2>Effets enregistrés — canal 17</h2>'
+      + '<table><thead><tr><th>Valeur</th><th>N°</th><th>Emplacement</th></tr></thead><tbody>'
+      + row(['0', '—', 'Aucun : le canal 10 (Effet) décide'])
+      + fxSlots.map((x) => row([String(x.n), String(x.n), esc(x.name) + ' · ' + esc(EFFECT_CONFIG[x.effect].name)
+        + ' · ' + (x.speed === 'channel' ? 'vitesse au canal 11' : 'vitesse figée') + (fxSlotFlashes(x) ? ' · <b>Flashs</b>' : '')])).join('')
+      + (free.length ? row([_gwRuns(free), _gwRuns(free), 'Libres : ne font rien'], 'free') : '')
+      + '</tbody></table></section>';
+  }
+  const media = [];
+  for (const [n, t] of dmxMediaTable) media.push({ n, it: mediaByDmx(n), t });
+  for (const it of _mediaPool) if (Number.isInteger(it.dmx) && !dmxMediaTable.has(it.dmx)) media.push({ n: it.dmx, it, t: null });
+  media.sort((a, b) => a.n - b.n);
+  const max = e18 ? MEDIA_DMX_MAX : MEDIA_DMX_E16;
+  const shown = media.filter((m) => m.n <= max);
+  const usedM = new Set(shown.filter((m) => m.it).map((m) => m.n)), freeM = _gwFree(usedM, max);
+  const label = (m) => { const nm = m.it ? m.it.name : m.t.name, k = m.it ? m.it.kind : m.t.kind; return esc(nm) + (k === 'vid' ? ' (vidéo)' : '') + (m.it ? '' : ' · absent du pool : ne fait rien'); };
+  h += '<section class="slots" data-slots="media"><h2>Médias — ' + (e18 ? 'canaux 12 et 18' : 'canal 12') + '</h2>'
+    + '<table><thead><tr><th>Canal 12</th><th>' + (e18 ? 'Canal 18' : 'N°') + '</th><th>Média</th></tr></thead><tbody>'
+    + row(['0', e18 ? '0' : '—', e18 ? 'Canal 12 : masquer le média · canal 18 : aucun, le canal 12 décide' : 'Masquer le média'])
+    + shown.map((m) => row([_gwCh12(m.n), String(m.n), label(m)], m.it ? '' : 'free')).join('')
+    + (freeM.length ? row([_gwCh12Runs(freeM.filter((n) => n <= MEDIA_DMX_E16)), _gwRuns(freeM), 'Libres : ne font rien'], 'free') : '')
+    + '</tbody></table></section>';
+  return h;
 }
 
 // Bouton « PDF »

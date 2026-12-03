@@ -83,6 +83,8 @@ export class GatewayEngine {
     this._index = new Map();
     this._pendingTriggers = [];
     this._timer = null;
+    /** @type {import('./personalities.js').SlotTable | null} numbers assigned on the remote */
+    this.slots = null;
     this.patch = new Patch();
     if (o.patch) this.setPatch(o.patch);
   }
@@ -106,7 +108,7 @@ export class GatewayEngine {
         && prev.entry.address === e.address && prev.entry.personality === e.personality;
       if (same) { prev.entry = e; this._screens.set(id, prev); continue; }
       const st = {
-        id, entry: e, decoder: new FixtureDecoder(e.personality),
+        id, entry: e, decoder: new FixtureDecoder(e.personality, this.slots),
         look: null, lookKey: null, live: false, dirty: false, lastSentAt: -Infinity, overlay: null,
       };
       if (prev && prev.live) st.overlay = prev.overlay;
@@ -128,6 +130,30 @@ export class GatewayEngine {
     this.patch = next;
     this._rebuildIndex();
     this._flush(t);
+  }
+
+  /**
+   * Numbers assigned on the remote: saved effects (Étendu 18, channel 17) and
+   * media DMX numbers (channels 12 and 18) → pool position. A free number is
+   * "no change". Every patched screen is decoded again from the current
+   * universe data (a renumbered media or a replaced effect applies at once;
+   * Call/SMS never fire again: same values, same slots).
+   * @param {{effects?: Iterable<[number, {name: string, speed: string}]> | Record<number, {name: string, speed: string}> | null,
+   *          media?: Iterable<[number, number]> | Record<number, number> | null} | null} table
+   */
+  setSlots(table) {
+    const toMap = (v) => (v == null ? null : v instanceof Map ? new Map(v)
+      : new Map(Symbol.iterator in Object(v) ? v : Object.entries(v).map(([k, x]) => [Number(k), x])));
+    this.slots = table ? { effects: toMap(table.effects), media: toMap(table.media) } : null;
+    for (const st of this._screens.values()) {
+      st.decoder.slots = this.slots;
+      const e = st.entry;
+      if (e.address + footprint(e.personality) - 1 > 512) continue;
+      const u = (e.protocol === 'sacn' ? this.sacn : this.artnet).getUniverse(e.universe);
+      if (u && u.data) this._decodeScreen(st, u.data);
+    }
+    this._dispatchTriggers();
+    this._flush(this.now());
   }
 
   /** Update the remote's saved Call / SMS lists used by the Call and SMS channels. */

@@ -225,7 +225,7 @@ test('patch : chevauchement signalé, auto-adressage consécutif, mémorisé par
   assert.equal(await page.textContent('#gwPatchWarn'),
     'Chevauchement : « Écran 3 » (21–36) recouvre « Écran 2 » (17–32). Utilisez l\'auto-adressage ou changez l\'adresse.');
   assert.equal((await page.textContent('#gwModes')).replace(/\s+/g, ' '),
-    'Simple 3R · G · BCouleur 5Dimmer · RGB · StroboStandard 8+ CCT · Tint · MixÉtendu 16+ Effet · Média · Appel · SMS');
+    'Simple 3R · G · BCouleur 5Dimmer · RGB · StroboStandard 8+ CCT · Tint · MixÉtendu 16+ Effet · Média · Appel · SMSÉtendu 18+ Effet enregistré · Média n°');
   // Auto-adressage : à la suite, chacun avec son mode
   await page.evaluate((id) => gwPatchSet(id, { personality: 'standard8' }), ids[1]);
   await page.evaluate(() => gwAutoAddress());
@@ -387,7 +387,7 @@ test('moniteur : tous les canaux de l\'empreinte, valeur et sens décodé, badge
   assert.deepEqual(rows.map((x) => [x[1], x[3], x[4]]), [
     ['Dimmer', '204', '80 %'], ['Dimmer Fine', '0', '—'], ['Rouge', '255', '100 %'], ['Vert', '180', '71 %'], ['Bleu', '96', '38 %'],
     ['CCT', '82', '7 600 K'], ['Tint', '128', 'neutre'], ['Mix', '40', '16 % blanc'], ['Strobo', '0', 'arrêt'], ['Effet', '0', 'aucun'],
-    ['Vitesse effet', '0', '—'], ['Média', '30', 'n°3'], ['Lecture', '0', 'lecture'], ['Appel', '0', 'raccroché'], ['SMS', '0', 'aucun'], ['Écran', '0', 'allumé'],
+    ['Vitesse effet', '0', '—'], ['Média', '30', 'n°3 libre, inchangé'], ['Lecture', '0', 'lecture'], ['Appel', '0', 'raccroché'], ['SMS', '0', 'aucun'], ['Écran', '0', 'allumé'],
   ]);
   assert.equal(await r.rp.textContent('#gwMonRange'), 'Canaux 17–32');
   assert.equal(await r.rp.textContent('#gwMonName'), 'Écran 1');

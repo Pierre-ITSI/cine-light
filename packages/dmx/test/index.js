@@ -8,3 +8,4 @@ import './merge.test.js';
 import './personalities.test.js';
 import './patch.test.js';
 import './engine.test.js';
+import './slots.test.js';

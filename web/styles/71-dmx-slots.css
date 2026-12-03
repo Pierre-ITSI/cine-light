@@ -1,0 +1,75 @@
+/* SPDX-License-Identifier: AGPL-3.0-only — © 2026 ITSI APP */
+/* ══ Emplacements DMX (65-dmx-slots-ui.js) : effets enregistrés, n° DMX des médias ══
+   Thème sombre seulement (jetons de 01-tokens.css). */
+
+/* Onglet Effets : panneau */
+.fxs-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-2)}
+.fxs-cnt{font:500 var(--fs-label) var(--font-mono);color:var(--text-2);text-transform:none;letter-spacing:0}
+.fxs-strip{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--sp-3)}
+.fxs-strip:empty{display:none}
+.fxs-n{min-width:32px;height:28px;padding:0 6px;border-radius:var(--r-sm);display:inline-flex;align-items:center;justify-content:center;
+  font:600 var(--fs-label) var(--font-mono);font-variant-numeric:tabular-nums;background:var(--accent-soft);color:var(--accent-text);border:1px solid transparent}
+.fxs-n.free,.fxs-badge.free{background:transparent;color:var(--text-3);border:1px dashed var(--border-strong)}
+
+/* Pastille de n° (listes, feuilles) */
+.fxs-badge{flex:none;min-width:34px;height:34px;padding:0 6px;border-radius:var(--r-sm);display:inline-flex;align-items:center;justify-content:center;
+  font:700 var(--fs-secondary) var(--font-mono);font-variant-numeric:tabular-nums;background:var(--accent);color:var(--on-accent);border:1px solid transparent}
+
+/* Feuille « Enregistrer pour le DMX » */
+.fxs-cur{display:flex;flex-direction:column;gap:2px;padding:var(--sp-2) 0}
+.fxs-cur-t{font-weight:700;color:var(--text)}
+.fxs-cur-s,.fxs-row-sub,.mdx-rng{font-size:var(--fs-label);color:var(--text-2)}
+.fxs-chips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:var(--sp-1) 0}
+.mdx-chips{grid-template-columns:repeat(5,1fr)}
+.fxs-cp{min-height:var(--tap);border-radius:var(--r-sm);border:1px dashed var(--border-strong);background:transparent;color:var(--text-2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;cursor:pointer;padding:2px}
+.fxs-cp b{font:700 var(--fs-secondary) var(--font-mono);font-variant-numeric:tabular-nums;color:var(--text)}
+.fxs-cp small{font-size:var(--fs-caption);line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fxs-cp.taken{border-style:solid;border-color:var(--border);background:var(--surface-3)}
+.fxs-cp.here{border-style:solid;border-color:var(--accent)}
+.fxs-cp.on{border-style:solid;border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.fxs-cp.on b{color:var(--on-accent)}
+.fxs-other{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);font-size:var(--fs-secondary);color:var(--text-2);margin:var(--sp-1) 0}
+.fxs-other .text-input{width:84px;text-align:center;font-family:var(--font-mono)}
+.fxs-err{margin:0;color:var(--danger);font-size:var(--fs-secondary)}
+.fxs-res{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);margin:var(--sp-1) 0;border-radius:var(--r-sm);background:var(--bg);border:1px solid var(--border);font-size:var(--fs-secondary);color:var(--text-2)}
+.fxs-res b{font-family:var(--font-mono);font-variant-numeric:tabular-nums;color:var(--text)}
+.fxs-res.warn{border-color:var(--warning);background:var(--warning-soft);color:var(--text)}
+.fxs-res.warn .ic,.fxs-warn .ic,.fxs-tag.warn .ic{color:var(--warning)}
+.fxs-warn{display:inline-flex;align-items:center;gap:4px;color:var(--text)}
+
+/* Feuille « Emplacements DMX » : liste */
+.fxs-list-head{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2);padding:0 0 var(--sp-2);font-size:var(--fs-secondary);color:var(--text-2)}
+.fxs-list-head b{color:var(--text)}
+.fxs-list-head .chip:disabled{opacity:.45}
+.fxs-row{display:flex;align-items:center;gap:var(--sp-2);min-height:56px;border-bottom:1px solid var(--border)}
+.fxs-row.free{gap:var(--sp-3);padding:var(--sp-1) 0}
+.fxs-row-main{flex:1;min-width:0;display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-2) 0;background:none;border:0;color:var(--text);text-align:left;cursor:pointer}
+.fxs-row-txt{min-width:0;display:flex;flex-direction:column;gap:2px}
+.fxs-row-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fxs-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.fxs-tag{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:var(--r-pill);border:1px solid var(--border-strong);font-size:var(--fs-caption);color:var(--text-2);white-space:nowrap}
+.fxs-tag.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.fxs-tag.warn{border-color:var(--warning);color:var(--text)}
+.fxs-play{flex:none;width:var(--tap);height:var(--tap);border-radius:50%;border:1px solid var(--border-strong);background:var(--surface-3);color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+
+/* Onglet Média : pastille de n° DMX sur la tuile (bouton : zone de toucher agrandie) */
+.pool-tile .pool-num{border:0;cursor:pointer;font-family:var(--font-mono)}
+.pool-tile .pool-num::after{content:'';position:absolute;inset:-12px}
+.pool-tile .pool-num.free{background:rgba(0,0,0,.55);color:var(--text);outline:1px dashed var(--text-2);outline-offset:-1px}
+.mdx-seg{margin-bottom:var(--sp-3)}
+.mdx-slots{margin-bottom:var(--sp-2)}
+.mdx-row{display:flex;align-items:center;gap:var(--sp-2);min-height:56px;border-bottom:1px solid var(--border)}
+.mdx-main{flex:1;min-width:0;display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-1) 0;background:none;border:0;color:var(--text);text-align:left;cursor:pointer;font:inherit}
+.mdx-row.free .mdx-main,.mdx-row.absent .mdx-main{cursor:default}
+.mdx-row.free .mdx-name{font-weight:400;color:var(--text-2)}
+.mdx-row.absent .mdx-name{color:var(--text-2)}
+.mdx-row.nodmx{width:100%}
+.mdx-th{flex:none;width:44px;height:32px;border-radius:var(--r-sm);overflow:hidden;background:var(--surface-3);display:inline-flex;align-items:center;justify-content:center;color:var(--text-2)}
+.mdx-th img{width:100%;height:100%;object-fit:cover}
+.mdx-txt{min-width:0;display:flex;flex-direction:column;gap:1px}
+.mdx-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mdx-rng{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.mdx-x{flex:none;width:var(--tap);height:var(--tap);border:0;background:none;color:var(--text-2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.mdx-none-h{margin-top:var(--sp-3)}
+.mdx-actions{flex-wrap:wrap}

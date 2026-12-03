@@ -15,6 +15,12 @@
 //   • Sans aucun dmx:look pendant 3 s (le maintien arrive chaque seconde) :
 //     même comportement qu'une perte de signal.
 //   • Dès que des looks « live » reviennent, la console reprend la main.
+// Effet enregistré (Étendu 18) : look.effect = { slot, intensity, speed? } ;
+// ses réglages figés viennent de la table « dmx:slots » envoyée par la
+// télécommande (pages de 32 n°, gardée ici pour fonctionner hors ligne).
+// Intensité = intensité enregistrée × Dimmer ; speed présent (« Canal
+// Vitesse ») : remplace la vitesse enregistrée. N° absent de la table : effet
+// arrêté (la passerelle n'appelle jamais un n° libre).
 // seq (16 bits) : un look plus ancien que le dernier appliqué est ignoré, sauf
 // après 3 s de silence (passerelle redémarrée, compteur reparti de zéro).
 const DMX_HOLD_MS = 3000;
@@ -26,7 +32,37 @@ const DMX_OVERRIDDEN = ['color', 'strobe', 'effect', 'blackout', 'media:show', '
 // suivant de la console est alors réappliqué entièrement.
 const _dmxScr = { live: false, lastSeq: null, lastAt: -Infinity, look: null, applied: {}, wantMedia: null };
 
+const DMX_SLOTS_LS_KEY = 'setremote-dmx-slots-v1'; // { v: 1, list: [{ n, effect, params, speed }] }
+let _dmxSlots = null; // n° → { effect, params, speed } (chargé à la première utilisation)
+
 function _dmxNow() { return Date.now(); }
+
+function _dmxSlotTable() {
+  if (_dmxSlots) return _dmxSlots;
+  _dmxSlots = new Map();
+  let o = null;
+  try { o = JSON.parse(_lsGet(DMX_SLOTS_LS_KEY)); } catch (_) { o = null; }
+  const list = o && Array.isArray(o.list) ? o.list : [];
+  // Revalidé comme à la réception (stockage local modifiable)
+  for (let p = 0; p < SRDMX.SLOT_PAGES; p++) {
+    const effects = list.filter((e) => e && SRDMX.slotPage(e.n) === p);
+    if (effects.length && SRP.validate({ type: 'dmx:slots', page: p, effects })) for (const e of effects) _dmxSlots.set(e.n, { effect: e.effect, params: e.params, speed: e.speed });
+  }
+  return _dmxSlots;
+}
+
+// Page de la table reçue : remplace ses 32 n°
+function screenDmxSlots(m) {
+  const t = _dmxSlotTable();
+  const lo = m.page * SRDMX.SLOT_PAGE_SIZE + 1, hi = lo + SRDMX.SLOT_PAGE_SIZE - 1;
+  for (const n of [...t.keys()]) if (n >= lo && n <= hi) t.delete(n);
+  for (const e of m.effects) t.set(e.n, { effect: e.effect, params: e.params, speed: e.speed });
+  const list = [...t.entries()].sort((a, b) => a[0] - b[0]).map(([n, e]) => ({ n, effect: e.effect, params: e.params, speed: e.speed }));
+  _lsSet(DMX_SLOTS_LS_KEY, JSON.stringify({ v: 1, list }));
+  // Effet enregistré en cours, changé : réappliqué
+  const fx = _dmxScr.look && _dmxScr.look.effect;
+  if (screenDmxLive() && fx && fx.slot >= lo && fx.slot <= hi) { _dmxScr.applied.effect = null; _dmxApplyLook(_dmxScr.look); }
+}
 
 // La console a-t-elle la priorité sur cet écran ?
 function screenDmxLive() {
@@ -67,10 +103,16 @@ function _dmxApplyLook(look) {
   if (sc && !screenStrobeTimer) { sc.style.transition = 'background-color .05s'; sc.style.backgroundColor = look.color; }
   // Effet : sa propre palette, intensité = Dimmer de la console (0 = noir)
   const fx = look.effect && look.effect.intensity > 0 ? look.effect : null;
-  const fxKey = fx ? fx.name + '/' + fx.speed + '/' + fx.intensity : '';
+  const fxKey = !fx ? '' : fx.slot ? 'n' + fx.slot + '/' + (fx.speed === undefined ? '' : fx.speed) + '/' + fx.intensity : fx.name + '/' + fx.speed + '/' + fx.intensity;
   if (a.effect !== fxKey) {
     a.effect = fxKey;
-    if (fx) receiveEffect({ active: true, name: fx.name, params: { speed: fx.speed, intensity: fx.intensity, chaos: 0, drift: 0 } });
+    const saved = fx && fx.slot ? _dmxSlotTable().get(fx.slot) : null;
+    if (saved) {
+      const params = Object.assign({}, saved.params);
+      params.intensity = Math.round((typeof saved.params.intensity === 'number' ? saved.params.intensity : 100) * fx.intensity / 100);
+      if (fx.speed !== undefined) params.speed = fx.speed;
+      receiveEffect({ active: true, name: saved.effect, params });
+    } else if (fx && !fx.slot) receiveEffect({ active: true, name: fx.name, params: { speed: fx.speed, intensity: fx.intensity, chaos: 0, drift: 0 } });
     else if (_screenEffect) stopScreenEffect();
   }
   // Strobe : relancé seulement si sa fréquence ou sa durée change (sinon le

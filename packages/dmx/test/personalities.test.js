@@ -9,8 +9,8 @@ import { kelvinToRgb, tintWhite, rgbToHex, dmxToKelvin, dmxToTint, legacyDmxToTi
 import { loadWebFunctions, readWebFile } from './helpers.js';
 
 test('personnalités : identifiants, empreintes, tables de canaux complètes et contiguës', () => {
-  assert.deepEqual(PERSONALITY_IDS, ['simple3', 'color5', 'standard8', 'extended16']);
-  assert.deepEqual(PERSONALITY_IDS.map(footprint), [3, 5, 8, 16]);
+  assert.deepEqual(PERSONALITY_IDS, ['simple3', 'color5', 'standard8', 'extended16', 'extended18']);
+  assert.deepEqual(PERSONALITY_IDS.map(footprint), [3, 5, 8, 16, 18]);
   assert.equal(footprint('rgb6'), 0, 'anciennes personnalités supprimées');
   for (const p of Object.values(PERSONALITIES)) {
     assert.equal(p.channels.length, p.footprint, p.id);

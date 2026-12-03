@@ -597,6 +597,15 @@
       <div id="fxMemGrid" class="memory-grid"></div>
       <div id="fxMemEmpty" class="media-pool-empty">Lancez un effet, réglez-le, puis « Enregistrer ».</div>
     </div>
+    <!-- Emplacements DMX : effets enregistrés appelés par la console, canal 17 de l'Étendu 18 (65-dmx-slots-ui.js) -->
+    <div class="panel" id="fxSlotsPanel">
+      <div class="panel-label fxs-head"><span>Emplacements DMX</span><span class="fxs-cnt" id="fxSlotsCount">0 / 255</span></div>
+      <div class="fxs-strip" id="fxSlotsStrip"></div>
+      <div class="memory-actions">
+        <button class="memory-save-btn" id="fxSlotSaveBtn" onclick="openFxSlotSave()" disabled><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg> Enregistrer pour le DMX</button>
+        <button class="memory-update-btn" id="fxSlotListBtn" onclick="openFxSlotsList()">Voir la liste <svg class="ic ic-trail" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+      </div>
+    </div>
   </div>
 
   <div class="tab-content" id="content-media">
@@ -619,7 +628,12 @@
       </div>
       <input type="file" id="mediaImgInput" accept="image/*" multiple style="display:none" onchange="onAddImages(this.files);this.value=''">
       <input type="file" id="mediaVidInput" accept="video/*" multiple style="display:none" onchange="onAddVideos(this.files);this.value=''">
+      <div class="chips-wrap seg mdx-seg" id="mediaDmxSeg" role="tablist" aria-label="Pool média" style="display:none">
+        <button type="button" class="chip active" role="tab" aria-selected="true" id="mdxSeg-pool" onclick="setMediaDmxView('pool')">Pool</button>
+        <button type="button" class="chip" role="tab" aria-selected="false" id="mdxSeg-slots" onclick="setMediaDmxView('slots')">Emplacements DMX</button>
+      </div>
       <div id="mediaPool" class="media-pool"></div>
+      <div id="mediaDmxSlots" class="mdx-slots" style="display:none"></div>
       <div id="mediaPoolEmpty" class="media-pool-empty">Ajoutez des images ou vidéos, puis touchez-les pour les diffuser.</div>
       <div id="mediaInView" class="mnav-inview" style="display:none" aria-live="polite">
         <img id="mediaInViewThumb" alt="">
@@ -1353,7 +1367,7 @@
       <label class="gw-field">Univers<input type="text" inputmode="numeric" id="gwMonUniverse" autocomplete="off" onchange="gwMonitorEdit()"></label>
       <label class="gw-field">Adresse<input type="text" inputmode="numeric" id="gwMonAddress" autocomplete="off" onchange="gwMonitorEdit()"></label>
       <label class="gw-field gw-field-mode">Mode<select id="gwMonMode" onchange="gwMonitorEdit()">
-        <option value="extended16">Étendu 16</option><option value="standard8">Standard 8</option><option value="color5">Couleur 5</option><option value="simple3">Simple 3</option>
+        <option value="extended16">Étendu 16</option><option value="extended18">Étendu 18</option><option value="standard8">Standard 8</option><option value="color5">Couleur 5</option><option value="simple3">Simple 3</option>
       </select></label>
     </div>
     <div class="gw-card gw-chs">

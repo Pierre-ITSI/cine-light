@@ -164,7 +164,7 @@ function onSeekEnd() {
   _mediaSeeking = false;
 }
 // ══════════════════════════ POOL MÉDIA ══════════════════════════
-let _mediaPool = [];        // { id, kind:'img'|'vid', name, file, thumb }
+let _mediaPool = [];        // { id, kind:'img'|'vid', name, file, thumb, dmx } (dmx : n° DMX 1–255 ou null, 63-dmx-slots.js)
 let _activeMediaId = null;
 let _poolSeq = 0;
 // Navigation de l'acteur sur l'écran de jeu (remplace l'ancien « avancer au clic »)
@@ -224,6 +224,7 @@ function onAddImages(files) {
   let first = null;
   for (const f of files) {
     const item = { id: 'm' + (++_poolSeq), kind: 'img', name: f.name || 'image', file: f, thumb: URL.createObjectURL(f) };
+    mediaDmxOnAdd(item);
     _mediaPool.push(item); if (!first) first = item;
   }
   renderPool();
@@ -237,6 +238,7 @@ function onAddVideos(files) {
   let first = null;
   for (const f of files) {
     const item = { id: 'm' + (++_poolSeq), kind: 'vid', name: f.name || 'vidéo', file: f, thumb: null };
+    mediaDmxOnAdd(item);
     _mediaPool.push(item); makeVideoThumb(item); if (!first) first = item;
   }
   renderPool();
@@ -283,13 +285,16 @@ function renderPool() {
       : `<div class="pool-fallback">${icon(it.kind === 'vid' ? 'video' : 'image', 'ic-lg')}</div>`;
     return `<div class="pool-tile${active ? ' active live-dot' : ''}" data-id="${it.id}" onclick="selectMedia('${it.id}')">`
       + thumb
-      + `<span class="pool-num">${idx + 1}</span>`
+      + (Number.isInteger(it.dmx)
+        ? `<button type="button" class="pool-num" aria-label="N° DMX ${it.dmx}" onclick="event.stopPropagation();openMediaDmxSheet('${it.id}')">${it.dmx}</button>`
+        : `<button type="button" class="pool-num free" aria-label="Sans n° DMX" onclick="event.stopPropagation();openMediaDmxSheet('${it.id}')">–</button>`)
       + `<span class="pool-kind">${icon(it.kind === 'vid' ? 'video' : 'image', 'ic-sm')}</span>`
       + `<button class="pool-del" aria-label="Retirer" onclick="event.stopPropagation();removeMedia('${it.id}')">${icon('x', 'ic-sm')}</button>`
       + `<span class="pool-name">${escapeHtml(it.name)}</span></div>`;
   }).join('');
   _pvUpdateMedia(); // l'aperçu affiche la vignette du média diffusé
   updateStatusRings();
+  if (typeof renderMediaDmxSlots === 'function') renderMediaDmxSlots();
 }
 
 // ── Réordonnancement du pool par glisser-déposer (tactile + souris) ──
@@ -557,10 +562,12 @@ function remoteOnScreenNeeds(id) {
   else broadcastVideo(it.file, it.id, ids);
 }
 
-function removeMedia(id) {
+// keepDmx : son n° DMX reste réservé (remplacement par un projet)
+function removeMedia(id, keepDmx) {
   const idx = _mediaPool.findIndex(m => m.id === id);
   if (idx < 0) return;
   const it = _mediaPool[idx];
+  if (!keepDmx) mediaDmxOnRemove(it);
   if (it.thumb && it.thumb.indexOf('blob:') === 0) { try { URL.revokeObjectURL(it.thumb); } catch (_) {} }
   const wasActive = (_activeMediaId === id);
   _mediaPool.splice(idx, 1);
@@ -601,8 +608,11 @@ function remoteOnScreenCached(id) {
 
 // Ordre du pool : tous les écrans (avance locale, n° de média de la console),
 // ou ceux d'une resynchronisation
+// (+ table des n° DMX de la passerelle, et emplacements d'effets d'un écran qui revient)
 function sendPoolOrder(target) {
   if (_mediaPool.length) sendMsg(Object.assign({ type: 'media:order', ids: _mediaPool.map(m => m.id) }, target ? { target } : {}));
+  if (typeof gwSyncSlots === 'function') gwSyncSlots();
+  if (target) sendDmxSlots(target);
 }
 
 function schedulePreload() { setTimeout(preloadPoolToScreen, 300); }

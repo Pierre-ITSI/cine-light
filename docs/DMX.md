@@ -29,6 +29,7 @@ Console ──sACN / Art-Net (UDP)──► Passerelle (iPhone, iPad, Android)
 | **Couleur 5** | `color5` | 5 | Dimmer, R, G, B, Strobe | panneaux couleur simples |
 | **Standard 8** | `standard8` | 8 | Dimmer, R, G, B, CCT, Tint, Mix couleur/blanc, Strobe | cas général : blanc réglable + couleur |
 | **Étendu 16** | `extended16` | 16 | Couleur 16 bits, effets, médias, appels, SMS, écran | écrans « accessoires » pilotés en séquence |
+| **Étendu 18** | `extended18` | 18 | Étendu 16 + effet enregistré (1 à 255) + média n° (1 à 255) | effets réglés sur la télécommande et pools de plus de 25 médias |
 
 Règles communes à toutes les personnalités :
 
@@ -142,6 +143,51 @@ l'app (`web/js/50-effects-remote.js`) :
 L'effet utilise ses propres couleurs ; son intensité suit le Dimmer
 (canaux 1–2) : Dimmer à 0 = écran noir, même avec un effet.
 
+### Étendu 18 — `extended18` (18 canaux)
+
+Canaux 1 à 16 : **identiques à l'Étendu 16** (même table, mêmes valeurs,
+mêmes défauts). Deux canaux directs s'y ajoutent : la **valeur DMX est le
+n°**, sans plages de 10.
+
+| Canal | Groupe | Fonction | Valeurs DMX | Défaut |
+|---:|---|---|---|---:|
+| 17 | Effets | Effet enregistré | 0 : aucun, le canal 10 (Effet) décide · 1–255 : effet enregistré n° 1 à 255 (valeur = n°) ; n° libre : pas de changement | 0 |
+| 18 | Médias | Média n° | 0 : aucun, le canal 12 (Média) décide · 1–255 : média n° 1 à 255 (valeur = n°) ; n° libre : pas de changement | 0 |
+
+- **Effet enregistré** (canal 17) : bouton « Enregistrer pour le DMX » de
+  l'onglet Effets. Copie **figée** de l'effet réglé (effet, direction,
+  couleurs, tous ses paramètres) ; retoucher l'effet ou une mémoire ensuite ne
+  change pas l'emplacement. Le n° est stable : supprimer le 16 ne décale
+  jamais le 17.
+- **Priorité** : canal 17 ≠ 0 et n° enregistré → l'effet enregistré remplace
+  celui du canal 10. Canal 17 = 0 → le canal 10 décide, comme en Étendu 16.
+  Canal 17 sur un n° **libre** → pas de changement (l'écran garde l'effet en
+  cours, enregistré ou non). Même règle pour le canal 18 face au canal 12.
+- **Vitesse** : figée par défaut (celle de l'enregistrement, le canal 11 est
+  ignoré). Option par emplacement « Canal 11 » : le canal 11 reprend la main,
+  sur la plage de vitesse de l'effet (tableau du canal 10).
+- **Intensité** : intensité enregistrée × Dimmer (canaux 1–2) ; Dimmer à 0 =
+  écran noir.
+- Le canal 10 garde ses 14 effets intégrés et ses plages ; 150–255 y restent
+  « pas de changement ».
+
+### N° DMX des médias (canaux 12 et 18)
+
+- Chaque média du pool porte un **n° DMX** (1 à 255, ou aucun), **indépendant
+  de l'ordre du pool** : réordonner le pool ne change pas ce qu'appelle la
+  console. Pastille de la tuile = n° DMX ; « – » en pointillés = sans n°.
+- Canal 12 (Étendu 16 et 18) : n×10 à n×10+9 appelle le **n° DMX** n (1 à
+  25, 250–255 = n° 25). Canal 18 (Étendu 18) : valeur = n° (1 à 255).
+- **Un n° libre ne change rien** : l'écran garde son média. Un média sans
+  n° reste diffusable depuis la télécommande, pas depuis la console.
+- **Migration** : au premier lancement de cette version, et à l'import d'un
+  ancien projet, le n° DMX de chaque média = sa position actuelle dans le pool.
+  Les cues déjà programmés restent justes.
+- Un média ajouté prend le n° qu'avait un média de même nom et de même type
+  (le pool ne vit qu'en mémoire), sinon le premier n° libre. Un n° dont le
+  média n'est plus dans le pool reste **réservé** (« absent ») jusqu'à ce qu'on
+  le libère ; appelé par la console, il ne fait rien.
+
 ### Convention des « emplacements » (canaux 10, 12, 14, 15)
 
 - La valeur **n×10 à n×10+9 choisit l'élément n** : 10–19 = élément 1,
@@ -151,7 +197,8 @@ L'effet utilise ses propres couleurs ; son intensité suit le Dimmer
   (dernier : 140–149), 25 médias (250–255 = média 25), 20 appels et 20 SMS
   (200–209 = élément 20).
 - **Effet** : 0 = aucun effet. **Média** : 0 = média masqué. Les médias sont
-  numérotés dans l'**ordre du pool** de la télécommande.
+  appelés par leur **n° DMX** (ci-dessus), qui vaut leur position dans le pool
+  tant qu'on ne le change pas ; un n° libre = pas de changement.
 
 ### Appel et SMS : déclenchement sur front
 
@@ -217,7 +264,7 @@ Plusieurs sources sur le même univers :
 ## 4. Patcher la fixture sur les consoles
 
 Principe commun : créer une fixture personnalisée (« SetRemote Écran ») avec
-un **mode par personnalité** (3, 5, 8, 16 canaux) en reprenant les tables
+un **mode par personnalité** (3, 5, 8, 16, 18 canaux) en reprenant les tables
 ci-dessus, puis patcher un écran par adresse. **Simple 3** se patche aussi en
 « RGB générique 3 canaux » et **Couleur 5** en « Dimmer + RGB + strobe »
 générique si la console en propose un : dans ce cas, vérifier que la plage du
@@ -364,6 +411,41 @@ La passerelle envoie aux écrans, dans la session chiffrée :
   `kind: 'call'` ou `'sms'`) et `call:end`, ciblés sur les écrans concernés.
 - Le schéma strict est dans `packages/protocol/schema.js` (`dmx:look`, sens
   télécommande → écran).
+- `media.index` = **position dans le pool** (1 à 500, ordre `media:order`) :
+  la passerelle traduit le n° DMX (canal 12 ou 18) en position, un écran
+  plus ancien reste donc compatible.
+- **Effet enregistré** (Étendu 18) : `effect = { slot, intensity, speed? }`
+  au lieu de `{ name, speed, intensity }` ; `speed` présent seulement en mode
+  « Canal 11 ». L'écran prend les réglages figés dans sa copie de la table
+  `dmx:slots` : intensité enregistrée × `intensity` / 100, `speed` remplace la
+  vitesse enregistrée. N° absent de sa copie : effet arrêté (la passerelle
+  n'appelle jamais un n° libre).
+
+### Message `dmx:slots` (télécommande → tous les écrans)
+
+```json
+{ "type": "dmx:slots", "page": 0,
+  "effects": [{ "n": 16, "effect": "police", "params": { "speed": 2, "intensity": 90 }, "speed": "fixed" }] }
+```
+
+- Table des effets enregistrés, **par pages de 32 n°** (`page` 0 à 7 :
+  n° 1–32, 33–64… 225–255) pour rester sous la limite de 40 Kio d'un
+  message. Une page remplace tous les n° de sa plage sur l'écran (page vide =
+  plage vidée). Chiffré comme tout message de la session ; schéma strict
+  (`dmx:slots` : n° dans la page, sans doublon, effet connu, `params` bornés
+  comme l'ordre `effect`, `speed` `fixed` | `channel`). Le nom de
+  l'emplacement ne part pas aux écrans.
+- Envoi : la page d'un emplacement modifié, à tous les écrans ; les pages non
+  vides à un écran qui revient (resynchronisation, hors ligne). L'écran garde
+  sa copie (`setremote-dmx-slots-v1`) : il fonctionne hors ligne et si la
+  passerelle redémarre.
+- Côté passerelle : `GatewayEngine.setSlots({ effects, media })` (effets :
+  n° → effet et mode de vitesse ; médias : n° DMX → position), appelé à chaque
+  changement d'emplacement ou du pool ; les écrans sont redécodés sans rejouer
+  d'appel ni de SMS.
+- Récapitulatif pour le pupitreur : PDF de la table des canaux (passerelle ›
+  Patch › Table des canaux › PDF), sections « Effets enregistrés — canal 17 »
+  (Étendu 18) et « Médias » (n°, plages, libres).
 
 **Branché dans la PWA** (16 octobre 2026) :
 

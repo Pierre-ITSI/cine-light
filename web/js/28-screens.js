@@ -37,7 +37,7 @@ const SCR_SESSIONS_MAX = 8;
 const SCR_MAX = 64;           // = LIMITS.targetScreens (packages/protocol/schema.js)
 const SCR_GROUPS_MAX = 16;    // = LIMITS.screenGroups
 const SCR_NAME_MAX = 40;      // = LIMITS.screenNameChars
-const SCR_GLOBAL_TYPES = ['hello', 'media:order', 'media:evict'];
+const SCR_GLOBAL_TYPES = ['hello', 'media:order', 'media:evict', 'dmx:slots'];
 // Ordres qui modifient l'état attendu d'un écran
 const SCR_TRACKED = new Set(['color', 'effect', 'strobe', 'blackout', 'screen:brightness', 'media:nav',
   'media:endmode', 'media:show', 'media-stop', 'media-img-start', 'media:evict', 'call:start', 'call:end', 'dmx:look', 'chat:open', 'chat:close']);

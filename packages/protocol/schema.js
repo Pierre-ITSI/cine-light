@@ -196,6 +196,8 @@ export const LIMITS = Object.freeze({
   screenGroups: 16,
   screenNameChars: 40,
   dmxMediaSlots: 25,
+  dmxSavedEffects: 255,
+  dmxSlotPage: 32,
   keyIdChars: 11,
   exchangeIdChars: 16,
   notifAgoMinutes: 10_080,
@@ -267,6 +269,24 @@ const ICE = object({
 const STROBE_FREQ = num(...LIMITS.strobeFreqHz);
 const STROBE_DUR = num(...LIMITS.strobeFlashMs);
 
+const DMX_EFFECT_BUILTIN = object({
+  name: req(oneOf(...EFFECT_NAMES), 'effet'),
+  speed: req(num(0.01, 240), 'vitesse dans l’unité de l’effet'),
+  intensity: req(int(0, 100), 'intensité % (= dimmer de la console)'),
+});
+const DMX_EFFECT_SAVED = object({
+  slot: req(int(1, LIMITS.dmxSavedEffects), 'n° de l’effet enregistré (canal 17 de l’Étendu 18)'),
+  intensity: req(int(0, 100), 'dimmer de la console %, appliqué à l’intensité enregistrée'),
+  speed: opt(num(0.01, 240), 'vitesse lue sur le canal Vitesse (absent : vitesse figée de l’emplacement)'),
+});
+/** Effet enregistré pour la console (table dmx:slots) : copie figée de l’effet réglé. */
+const DMX_SLOT = object({
+  n: req(int(1, LIMITS.dmxSavedEffects), 'n° d’emplacement (valeur du canal 17)'),
+  effect: req(oneOf(...EFFECT_NAMES), 'effet'),
+  params: req(EFFECT_PARAMS, 'réglages figés (mêmes champs que le message effect)'),
+  speed: req(oneOf('fixed', 'channel'), 'vitesse figée, ou lue sur le canal Vitesse effet'),
+});
+
 /** Look calculé par la passerelle DMX (packages/dmx) : champs par défaut omis. */
 const DMX_LOOK = object({
   color: req(HEX, 'couleur #rrggbb, dimmer et mélange couleur/blanc déjà appliqués'),
@@ -274,13 +294,10 @@ const DMX_LOOK = object({
     freq: req(STROBE_FREQ, 'fréquence Hz (la passerelle émet 0,5–30)'),
     dur: req(STROBE_DUR, 'durée du flash ms'),
   }), 'stroboscope actif (absent = pas de strobe)'),
-  effect: opt(object({
-    name: req(oneOf(...EFFECT_NAMES), 'effet'),
-    speed: req(num(0.01, 240), 'vitesse dans l’unité de l’effet'),
-    intensity: req(int(0, 100), 'intensité % (= dimmer de la console)'),
-  }), 'effet en cours (absent = aucun)'),
+  effect: opt(v => DMX_EFFECT_BUILTIN(v) || DMX_EFFECT_SAVED(v), 'effet en cours (absent = aucun) : intégré { name, speed, intensity } '
+    + 'ou enregistré (Étendu 18) { slot, intensity, speed? }, réglages dans la table dmx:slots de l’écran'),
   media: opt(object({
-    index: req(int(1, LIMITS.dmxMediaSlots), 'n° du média dans le pool (1–25)'),
+    index: req(int(1, LIMITS.poolSize), 'position dans le pool (ordre media:order) du média appelé par son n° DMX'),
     playback: req(oneOf('play', 'pause', 'loop', 'rewind'), 'lecture, pause, boucle, retour au début et pause'),
   }), 'média affiché (absent = média masqué)'),
   blackout: opt(oneOf(true), 'noir total (absent = écran allumé)'),
@@ -916,6 +933,24 @@ const SPECS = {
       seq: req(int(0, 0xffff), 'compteur 16 bits de la passerelle (rebouclage 65535 → 0)'),
       live: req(bool, 'signal console présent (priorité console)'),
       look: req(DMX_LOOK, 'look à afficher'),
+    },
+  },
+
+  'dmx:slots': {
+    dir: 'r2s', src: ['web'],
+    doc: 'Table des effets enregistrés pour la console (canal 17 de l’Étendu 18, docs/DMX.md), envoyée à tous les écrans par la '
+      + 'télécommande, comme media:order : au démarrage de la passerelle, à chaque modification et à la resynchronisation. '
+      + 'Page p = emplacements 32p+1 à 32p+32 ; elle REMPLACE cette plage sur l’écran (un n° absent est libre). L’écran la garde '
+      + '(hors ligne, passerelle redémarrée).',
+    fields: {
+      page: req(int(0, Math.ceil(LIMITS.dmxSavedEffects / LIMITS.dmxSlotPage) - 1), 'page (0–7)'),
+      effects: req(arrayOf(DMX_SLOT, LIMITS.dmxSlotPage), 'emplacements de la page, sans doublon'),
+    },
+    refine: m => {
+      const ns = m.effects.map((/** @type {any} */ e) => e.n);
+      if (!unique(ns)) return 'dmx:slots : n° en double';
+      const lo = m.page * LIMITS.dmxSlotPage + 1, hi = lo + LIMITS.dmxSlotPage - 1;
+      return ns.every((/** @type {number} */ n) => n >= lo && n <= hi) ? null : 'dmx:slots : n° hors de la page';
     },
   },
 

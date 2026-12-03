@@ -343,6 +343,12 @@ const MSG_ROUTES = {
       && (m.look = SRDMX.expandLook(m.look)) !== null,
     handle: (m) => screenApplyDmxLook(m),
   },
+  // Emplacements DMX : réglages figés des effets enregistrés, par pages de 32 n° (36-dmx-screen.js, docs/DMX.md § 7)
+  'dmx:slots': {
+    roles: ['screen'],
+    validate: (m) => SRP.validate({ type: 'dmx:slots', page: m.page, effects: m.effects }),
+    handle: (m) => screenDmxSlots(m),
+  },
   'screen:identify':   { roles: ['screen'], validate: () => true, handle: () => screenIdentify() },
   // Clé par écran et retrait (29-revoke.js) ; le canal chiffré a déjà vérifié l'adresse (cet écran)
   'key:offer': {
